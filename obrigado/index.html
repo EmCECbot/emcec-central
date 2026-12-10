@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tudo certo | Prof. Elio Carvalho</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+<script src="../assets/config.js"></script>
+</head>
+<body>
+<header class="topo"><div class="wrap"><a class="marca" href="../"><i></i>Prof. Elio Carvalho · EM CEC</a></div></header>
+<main class="band"><div class="wrap" style="max-width:760px">
+
+  <div id="mapa" hidden>
+    <h1>Seu Mapa da Gasometria está aqui</h1>
+    <p class="lead">Baixe agora. Uma cópia do link também vai para o seu e-mail; se não aparecer, confira o spam e as promoções.</p>
+    <p><a class="btn" href="../materiais/mapa-da-gasometria.pdf" target="_blank" rel="noopener">Baixar o Mapa (PDF)</a></p>
+    <p class="nota">Material de estudo. Não substitui avaliação clínica nem os protocolos da sua instituição.</p>
+  </div>
+
+  <div id="combo" hidden>
+    <h1>Pronto, você vai ser avisado</h1>
+    <p class="lead">Quando o Combo Vitalício EM CEC DIGITAL + Imersão em Gasometria 2.0 abrir, você recebe o aviso por e-mail antes do anúncio nas redes.</p>
+  </div>
+
+  <div id="geral" hidden>
+    <h1>Recebido, obrigado</h1>
+    <p class="lead">Seu contato foi registrado.</p>
+  </div>
+
+  <div id="canal" class="card" style="margin-top:28px" hidden>
+    <h2 style="font-size:24px">Siga o canal do EM CEC no WhatsApp</h2>
+    <p>Avisos de aulas abertas, materiais e promoções, sem grupo e sem conversa misturada. Seu número não fica visível para ninguém.</p>
+    <a class="btn" id="canal-link" href="#" rel="noopener">Seguir o canal</a>
+  </div>
+
+</div></main>
+<footer class="rodape"><div class="wrap"><p><a href="../privacidade/">Política de privacidade</a></p></div></footer>
+<script src="../assets/central.js"></script>
+<script>
+{
+  const p = new URLSearchParams(location.search).get("p");
+  const id = p === "mapa-gasometria" ? "mapa" : p === "combo-vitalicio" ? "combo" : "geral";
+  document.getElementById(id).hidden = false;
+  const url = (window.EMCEC || {}).CANAL_WHATSAPP;
+  if (url && /^https:\/\//.test(url)) {
+    document.getElementById("canal-link").href = url;
+    document.getElementById("canal").hidden = false;
+  }
+}
+</script>
+</body>
+</html>

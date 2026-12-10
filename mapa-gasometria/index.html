@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa da Gasometria grátis | Prof. Elio Carvalho</title>
+<meta name="description" content="PDF gratuito com o raciocínio da gasometria arterial em 6 passos, do pH à oxigenação. Material de estudo do Prof. Elio Carvalho.">
+<meta property="og:title" content="Mapa da Gasometria: o raciocínio em 6 passos">
+<meta property="og:description" content="PDF gratuito do Prof. Elio Carvalho para estudar gasometria pelo mecanismo.">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script src="../assets/config.js"></script>
+<style>
+.hero{background:var(--azul);color:#fff;padding:clamp(28px,5vw,64px) 0}
+.hero .lead{color:#d6e3fa}
+.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.passos li{counter-increment:p;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:18px 18px 18px 64px;position:relative}
+.passos li::before{content:counter(p);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--vermelho);color:#fff;font-weight:800;display:grid;place-items:center}
+.passos strong{display:block}
+</style>
+</head>
+<body>
+<header class="topo" style="background:var(--azul);border:0"><div class="wrap"><a class="marca" href="../" style="color:#fff"><i></i>Prof. Elio Carvalho · EM CEC</a></div></header>
+<main>
+<section class="hero escuro">
+  <div class="wrap grid2">
+    <div>
+      <h1>Mapa da Gasometria: o raciocínio em 6 passos, num PDF de bolso</h1>
+      <p class="lead">Do pH à oxigenação, na ordem em que o raciocínio acontece. Para estudar gasometria entendendo por que cada número se moveu, e não decorando faixas.</p>
+      <p class="nota">Gratuito. Você recebe o PDF na hora, na próxima tela e no seu e-mail.</p>
+    </div>
+    <form class="caixa" data-lead data-obrigado="../obrigado/?p=mapa-gasometria" novalidate>
+      <input type="hidden" name="produto" value="mapa-gasometria">
+      <div class="hp" aria-hidden="true"><label>Site<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label for="m-nome">Nome</label>
+      <input id="m-nome" type="text" name="nome" autocomplete="name" required maxlength="80">
+      <label for="m-email">E-mail</label>
+      <input id="m-email" type="email" name="email" autocomplete="email" required maxlength="120">
+      <label for="m-whats">WhatsApp <span class="nota">(opcional)</span></label>
+      <input id="m-whats" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(DDD) 9 0000-0000" maxlength="20">
+      <label class="check"><input type="checkbox" name="consent_email" required> <span>Quero receber o Mapa e e-mails do Prof. Elio Carvalho sobre conteúdos e cursos do EM CEC. Li a <a href="../privacidade/" target="_blank">política de privacidade</a>.</span></label>
+      <label class="check" hidden><input type="checkbox" name="consent_whatsapp"> <span>Aceito receber avisos no WhatsApp neste número.</span></label>
+      <button class="btn" type="submit">Quero o Mapa da Gasometria</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>O que está no Mapa</h2>
+    <ol class="passos">
+      <li><strong>pH</strong>Acidemia, alcalemia ou pH dentro da faixa.</li>
+      <li><strong>Distúrbio primário</strong>PaCO₂ e HCO₃⁻: qual das duas explica o pH.</li>
+      <li><strong>Compensação esperada</strong>As fórmulas para saber se a resposta é a esperada ou se há um segundo distúrbio.</li>
+      <li><strong>Ânion gap</strong>Quando calcular e como corrigir pela albumina.</li>
+      <li><strong>Delta-delta</strong>Para enxergar o distúrbio escondido atrás do primeiro.</li>
+      <li><strong>Oxigenação</strong>PaO₂, relação PaO₂/FiO₂ e o que ela mostra.</li>
+    </ol>
+    <p class="nota" style="margin-top:20px">Material de estudo. Valores de referência variam entre laboratórios, e o Mapa não substitui avaliação clínica nem os protocolos da sua instituição.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Quem preparou</h2>
+    <p><strong>Prof. Elio Carvalho</strong>, perfusionista e professor de Fisiologia e Circulação Extracorpórea, ex-presidente da SBCEC e hoje conselheiro. É o mesmo raciocínio que ele usa na Imersão em Gasometria 2.0.</p>
+    <a class="btn sec" href="#m-nome">Quero o Mapa grátis</a>
+  </div>
+</section>
+</main>
+<footer class="rodape"><div class="wrap">
+  <p><a href="../privacidade/">Política de privacidade</a><a href="mailto:emcecpelobrasil@gmail.com">emcecpelobrasil@gmail.com</a></p>
+  <p>© <span data-ano>2026</span> Prof. Elio Carvalho · EM CEC. Conteúdo educacional; não substitui formação reconhecida nem orientação clínica.</p>
+</div></footer>
+<script src="../assets/central.js"></script>
+</body>
+</html>

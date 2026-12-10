@@ -1,0 +1,64 @@
+/* VOICE: professoral, preciso, calmo — como uma ficha de plantão bem feita
+   IDEA: o laudo da gasometria / a ficha de perfusão
+   PICTURE: um laudo ilustrado com os valores e as setas do raciocínio
+   COLOUR: azul EM CEC dominante, branco, vermelho como acento (coração da marca)
+   TYPE: sans do sistema, títulos pesados; números tabulares; LAYOUT: coluna única no celular */
+:root{color-scheme:light;--azul:#0b3a82;--azul2:#0f56c2;--azul-claro:#e8f0fc;--vermelho:#d7263d;--ink:#0d1a2b;--sub:#4a5a70;--linha:#d6deea;--bg:#ffffff;--bg2:#f4f7fc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:var(--azul2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(40px,7vw,88px) 0}
+.alt{background:var(--bg2)}
+.escuro{background:var(--azul);color:#fff}.escuro a{color:#fff}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(32px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}
+.lead{font-size:clamp(18px,2.1vw,21px);color:var(--sub)}
+.escuro .lead{color:#d6e3fa}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;font-size:15px;color:var(--azul);text-decoration:none}
+.marca i{width:12px;height:12px;border-radius:50%;background:var(--vermelho);display:inline-block}
+.topo{padding:18px 0;border-bottom:1px solid var(--linha)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 26px;border-radius:12px;border:0;background:var(--vermelho);color:#fff!important;font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px -8px rgba(215,38,61,.7);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #ffbf3c;outline-offset:2px}
+.btn.sec{background:transparent;color:var(--azul)!important;border:2px solid var(--azul);box-shadow:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.preco{font-variant-numeric:tabular-nums;white-space:nowrap}
+.nota{font-size:14px;color:var(--sub)}
+.escuro .nota,.hero.escuro .nota{color:#c3d3ef}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:24px}
+.lista{list-style:none;padding:0;margin:0 0 1em}
+.lista li{position:relative;padding-left:30px;margin:0 0 .6em}
+.lista li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:3px;background:var(--azul2)}
+.lista.nao li::before{background:none;border:2px solid var(--vermelho);border-radius:50%;width:10px;height:10px}
+/* formulário */
+form.caixa a{color:var(--azul2)}
+form.caixa{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 50px -25px rgba(11,58,130,.45);border:1px solid var(--linha)}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+input[type=text],input[type=email],input[type=tel]{width:100%;font-family:inherit;font-size:16px;line-height:1.3;padding:14px;border:1.5px solid var(--linha);border-radius:10px;margin:0 0 14px;background:#fff;color:var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;color:var(--sub);margin:0 0 12px}
+.check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--azul2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{min-height:1.4em;font-size:14px;color:var(--vermelho);margin:10px 0 0}
+form .btn{width:100%}
+details{border-bottom:1px solid var(--linha);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::after{content:"+";font-size:24px;color:var(--azul2)}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px}
+.rodape{padding:32px 0;font-size:14px;color:var(--sub);border-top:1px solid var(--linha)}
+.rodape a{margin-right:16px}
+.cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#0d1a2b;color:#fff;border-radius:14px;padding:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:920px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cookies p{margin:0;font-size:14px;flex:1 1 320px}.cookies a{color:#9cc2ff}
+.cookies div{display:flex;gap:8px;flex-wrap:wrap}.cookies .btn{min-height:44px;padding:10px 16px;font-size:15px}
+.cookies .btn.sec{color:#fff!important;border-color:#fff}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

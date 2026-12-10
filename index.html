@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-raiz="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EM CEC | Prof. Elio Carvalho</title>
+<meta name="description" content="Cursos e materiais do Prof. Elio Carvalho em fisiologia, circulação extracorpórea e gasometria.">
+<link rel="stylesheet" href="assets/estilo.css">
+<script src="assets/config.js"></script>
+<style>.card h3{margin-top:4px}.card .btn{margin-top:8px}.tag{font-size:13px;font-weight:700;color:var(--vermelho)}</style>
+</head>
+<body>
+<header class="topo"><div class="wrap"><a class="marca" href="./"><i></i>EM CEC · Prof. Elio Carvalho</a></div></header>
+<main>
+<section class="band escuro"><div class="wrap">
+  <h1>Eu sou o Prof. Elio Carvalho e te ajudo a ser um profissional de excelência</h1>
+  <p class="lead">Fisiologia, circulação extracorpórea e gasometria, estudadas com método.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="cards" id="produtos"></div>
+</div></section>
+</main>
+<footer class="rodape"><div class="wrap">
+  <p><a href="privacidade/">Política de privacidade</a><a href="https://wa.me/5519998671311">Suporte</a><a href="mailto:emcecpelobrasil@gmail.com">emcecpelobrasil@gmail.com</a></p>
+  <p>© <span data-ano>2026</span> Prof. Elio Carvalho · EM CEC</p>
+</div></footer>
+<script src="assets/central.js"></script>
+<script>
+{
+  // Para incluir um produto novo na Central, acrescente uma linha aqui e crie a pasta com o mesmo nome.
+  const PRODUTOS = [
+    { url: "combo-vitalicio/", tag: "Acesso vitalício", nome: "Combo EM CEC DIGITAL + Imersão em Gasometria 2.0", txt: "Os dois cursos em pagamento único, com todas as atualizações futuras.", cta: "Conhecer o combo" },
+    { url: "mapa-gasometria/", tag: "Gratuito", nome: "Mapa da Gasometria", txt: "O raciocínio da gasometria arterial em 6 passos, em PDF.", cta: "Quero o Mapa" }
+  ];
+  document.getElementById("produtos").innerHTML = PRODUTOS.map(p =>
+    `<div class="card"><span class="tag">${p.tag}</span><h3>${p.nome}</h3><p>${p.txt}</p><a class="btn sec" href="${p.url}">${p.cta}</a></div>`).join("");
+}
+</script>
+</body>
+</html>
