@@ -5,7 +5,7 @@
    ========================================================= */
 window.EMCEC = {
   // URL do App da Web do Apps Script (termina em /exec)
-  LEADS_ENDPOINT: "",
+  LEADS_ENDPOINT: "https://script.google.com/macros/s/AKfycbzJvg3jmlqTAUVJ-ufa64bKceRxfFAnPJoyfdFygs8BpoAqzXS1ArVkjxrW6pQDV63F/exec",
 
   // Pixels e tags (só carregam depois que o visitante aceita os cookies)
   META_PIXEL_ID: "",        // ex.: "123456789012345"
