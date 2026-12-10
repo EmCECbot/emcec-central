@@ -8,7 +8,7 @@ window.EMCEC = {
   LEADS_ENDPOINT: "https://script.google.com/macros/s/AKfycbzJvg3jmlqTAUVJ-ufa64bKceRxfFAnPJoyfdFygs8BpoAqzXS1ArVkjxrW6pQDV63F/exec",
 
   // Pixels e tags (só carregam depois que o visitante aceita os cookies)
-  META_PIXEL_ID: "",        // ex.: "123456789012345"
+  META_PIXEL_ID: "1130946961055152", // Pixel Professor Élio (mesmo da Hotmart)
   GOOGLE_TAG_ID: "",        // GA4 "G-XXXXXXX" ou Google Ads "AW-XXXXXXX"
   GOOGLE_ADS_LEAD_LABEL: "",// rótulo da conversão de lead no Google Ads, ex.: "AW-XXXX/abcDEF"
   TIKTOK_PIXEL_ID: "",      // ex.: "C1ABCDEF..."
