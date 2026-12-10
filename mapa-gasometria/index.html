@@ -7,71 +7,133 @@
 <meta name="description" content="PDF gratuito com o raciocínio da gasometria arterial em 6 passos, do pH à oxigenação. Material de estudo do Prof. Elio Carvalho.">
 <meta property="og:title" content="Mapa da Gasometria: o raciocínio em 6 passos">
 <meta property="og:description" content="PDF gratuito do Prof. Elio Carvalho para estudar gasometria pelo mecanismo.">
-<link rel="stylesheet" href="../assets/estilo.css">
+<meta property="og:image" content="https://emcecpelobrasil.com.br/assets/img/mapa-capa.webp">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="../assets/config.js"></script>
 <style>
-.hero{background:var(--azul);color:#fff;padding:clamp(28px,5vw,64px) 0}
-.hero .lead{color:#d6e3fa}
-.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
-.passos li{counter-increment:p;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:18px 18px 18px 64px;position:relative}
-.passos li::before{content:counter(p);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--vermelho);color:#fff;font-weight:800;display:grid;place-items:center}
-.passos strong{display:block}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:#0f0f13;color:#e2e8f0;font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:#c4a8ff}a:hover{color:#fff}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.w{max-width:1160px;margin:0 auto}
+.sec{padding:clamp(56px,8vw,80px) 20px}.alt{background:#121218}
+.grad{background:linear-gradient(90deg,#4f06d6,#8b3cf8,#e0244f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border:0;border-radius:12px;color:#fff!important;text-decoration:none;font:700 18px/1.2 Outfit,system-ui,sans-serif;cursor:pointer;background:linear-gradient(90deg,#4f06d6,#b20b34);box-shadow:0 12px 40px -12px rgba(139,60,248,.7);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffbf3c;outline-offset:2px}
+.card{background:#17171d;border:1px solid #2c2c38;border-radius:16px;padding:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.mut{color:#a7b0c0}.small{font-size:14px}
+.h2{font-size:clamp(28px,4vw,38px);font-weight:800;color:#fff}
+.tag{font-weight:700;font-size:13px;letter-spacing:.05em}
+.logobox{height:110px;margin-bottom:16px;border-radius:12px;background:#0b1020;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logobox img{max-height:100px;width:auto}
+.ck{margin:0;padding:0;list-style:none}.ck li{padding-left:26px;position:relative;margin:0 0 6px}.ck li::before{content:"✓";position:absolute;left:0;color:#8b3cf8;font-weight:800}
+.ck.x li::before{content:"✕";color:#e0244f}
+details{border-bottom:1px solid #23232c;padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::after{content:"+";color:#8b3cf8;font-size:24px}details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:#a7b0c0;font-size:15px}
+form.lead{background:#fff;color:#0f0f13;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:8px}
+form.lead label{font-weight:600;font-size:14px}
+form.lead input[type=text],form.lead input[type=email],form.lead input[type=tel]{font:inherit;font-size:16px;padding:12px;border:1.5px solid #d6d6e0;border-radius:10px;margin-bottom:6px;width:100%}
+form.lead a{color:#4f06d6}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400!important;font-size:13px!important;color:#4a5568}
+.check input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:#4f06d6}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{min-height:1.2em;font-size:14px;color:#b20b34;margin:4px 0 0}
+.cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#1b1b23;border:1px solid #2c2c38;color:#e2e8f0;border-radius:14px;padding:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:920px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cookies p{margin:0;font-size:14px;flex:1 1 320px}.cookies div{display:flex;gap:8px;flex-wrap:wrap}
+.cookies .btn{min-height:44px;padding:0 16px;font-size:15px}.cookies .btn.sec{background:transparent;border:1px solid #8b3cf8;box-shadow:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.passos li{counter-increment:p;background:#17171d;border:1px solid #2c2c38;border-radius:16px;padding:20px 20px 20px 72px;position:relative;color:#a7b0c0;font-size:15px}
+.passos li::before{content:counter(p);position:absolute;left:18px;top:18px;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#4f06d6,#b20b34);color:#fff;font-weight:800;display:grid;place-items:center}
+.passos strong{display:block;color:#fff;font-size:18px;margin-bottom:2px}
 </style>
 </head>
 <body>
-<header class="topo" style="background:var(--azul);border:0"><div class="wrap"><a class="marca" href="../" style="color:#fff"><i></i>Prof. Elio Carvalho · EM CEC</a></div></header>
+
+<div style="background:linear-gradient(90deg,#4f06d6,#b20b34);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:10px 16px">Material gratuito · PDF de 2 páginas · receba na hora</div>
+
+<header style="border-bottom:1px solid #23232c;padding:14px 20px">
+<div class="w" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:12px"><img src="../assets/img/logo-emcec-nova.webp" alt="EM CEC DIGITAL" style="height:48px;width:auto;border-radius:8px"><span class="mut" style="font-weight:600;font-size:15px">Prof. Elio Carvalho</span></div>
+<a href="#baixar" style="color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #8b3cf8;border-radius:12px;padding:10px 18px">Quero o Mapa →</a>
+</div>
+</header>
+
 <main>
-<section class="hero escuro">
-  <div class="wrap grid2">
-    <div>
-      <h1>Mapa da Gasometria: o raciocínio em 6 passos, num PDF de bolso</h1>
-      <p class="lead">Do pH à oxigenação, na ordem em que o raciocínio acontece. Para estudar gasometria entendendo por que cada número se moveu, e não decorando faixas.</p>
-      <p class="nota">Gratuito. Você recebe o PDF na hora, na próxima tela e no seu e-mail.</p>
-    </div>
-    <form class="caixa" data-lead data-obrigado="../obrigado/?p=mapa-gasometria" novalidate>
-      <input type="hidden" name="produto" value="mapa-gasometria">
-      <div class="hp" aria-hidden="true"><label>Site<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label for="m-nome">Nome</label>
-      <input id="m-nome" type="text" name="nome" autocomplete="name" required maxlength="80">
-      <label for="m-email">E-mail</label>
-      <input id="m-email" type="email" name="email" autocomplete="email" required maxlength="120">
-      <label for="m-whats">WhatsApp <span class="nota">(opcional)</span></label>
-      <input id="m-whats" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(DDD) 9 0000-0000" maxlength="20">
-      <label class="check"><input type="checkbox" name="consent_email" required> <span>Quero receber o Mapa e e-mails do Prof. Elio Carvalho sobre conteúdos e cursos do EM CEC. Li a <a href="../privacidade/" target="_blank">política de privacidade</a>.</span></label>
-      <label class="check" hidden><input type="checkbox" name="consent_whatsapp"> <span>Aceito receber avisos no WhatsApp neste número.</span></label>
-      <button class="btn" type="submit">Quero o Mapa da Gasometria</button>
-      <p class="msg" role="status" aria-live="polite"></p>
-    </form>
-  </div>
+<section style="padding:clamp(40px,7vw,72px) 20px clamp(56px,8vw,88px)">
+<div class="w" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 460px">
+<span style="display:inline-flex;align-items:center;gap:8px;background:#1b1b23;border:1px solid #2c2c38;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:#cbd5e1"><span style="width:8px;height:8px;border-radius:50%;background:#e0244f"></span>Grátis · material de estudo</span>
+<h1 style="margin:20px 0 18px;font-size:clamp(36px,5.4vw,54px);line-height:1.05;font-weight:800;color:#f1f5f9;letter-spacing:-.02em">Mapa da Gasometria: o raciocínio em <span class="grad">6 passos</span></h1>
+<p class="mut" style="margin:0 0 24px;font-size:19px;max-width:560px">Do pH à oxigenação, na ordem em que o raciocínio acontece. Para estudar gasometria entendendo por que cada número se moveu, e não decorando faixas.</p>
+<div style="position:relative;display:flex;justify-content:center;max-width:420px">
+<div aria-hidden="true" style="position:absolute;inset:-30px 0;background:radial-gradient(circle,rgba(139,60,248,.35),rgba(178,11,52,.12) 45%,rgba(15,15,19,0) 70%)"></div>
+<img src="../assets/img/mapa-capa.webp" alt="Prévia da primeira página do Mapa da Gasometria" width="620" height="878" style="position:relative;width:78%;height:auto;border-radius:14px;border:1px solid #2c2c38;box-shadow:0 30px 80px -30px rgba(139,60,248,.8);transform:rotate(-2deg)">
+</div>
+</div>
+<form id="baixar" class="lead" data-lead data-obrigado="../obrigado/?p=mapa-gasometria" novalidate style="flex:1 1 360px">
+<h2 style="margin:0 0 6px;font-size:24px;color:#0f0f13">Receba o Mapa grátis</h2>
+<p style="margin:0 0 8px;font-size:14px;color:#4a5568">O PDF abre na próxima tela e chega também no seu e-mail.</p>
+<input type="hidden" name="produto" value="mapa-gasometria">
+<div class="hp" aria-hidden="true"><label>Site<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<label for="m-nome">Nome</label>
+<input id="m-nome" type="text" name="nome" autocomplete="name" required maxlength="80">
+<label for="m-email">E-mail</label>
+<input id="m-email" type="email" name="email" autocomplete="email" required maxlength="120">
+<label for="m-whats">WhatsApp <span style="font-weight:400;color:#6b7487">(opcional)</span></label>
+<input id="m-whats" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(DDD) 9 0000-0000" maxlength="20">
+<label class="check"><input type="checkbox" name="consent_email" required><span>Quero receber o Mapa e e-mails do Prof. Elio Carvalho sobre conteúdos e cursos do EM CEC. Li a <a href="../privacidade/" target="_blank">política de privacidade</a>.</span></label>
+<label class="check" hidden><input type="checkbox" name="consent_whatsapp"><span>Aceito receber avisos no WhatsApp neste número.</span></label>
+<button class="btn" type="submit" style="margin-top:6px;width:100%">Quero o Mapa da Gasometria</button>
+<p class="msg" role="status" aria-live="polite"></p>
+</form>
+</div>
 </section>
 
-<section class="band alt">
-  <div class="wrap">
-    <h2>O que está no Mapa</h2>
-    <ol class="passos">
-      <li><strong>pH</strong>Acidemia, alcalemia ou pH dentro da faixa.</li>
-      <li><strong>Distúrbio primário</strong>PaCO₂ e HCO₃⁻: qual das duas explica o pH.</li>
-      <li><strong>Compensação esperada</strong>As fórmulas para saber se a resposta é a esperada ou se há um segundo distúrbio.</li>
-      <li><strong>Ânion gap</strong>Quando calcular e como corrigir pela albumina.</li>
-      <li><strong>Delta-delta</strong>Para enxergar o distúrbio escondido atrás do primeiro.</li>
-      <li><strong>Oxigenação</strong>PaO₂, relação PaO₂/FiO₂ e o que ela mostra.</li>
-    </ol>
-    <p class="nota" style="margin-top:20px">Material de estudo. Valores de referência variam entre laboratórios, e o Mapa não substitui avaliação clínica nem os protocolos da sua instituição.</p>
-  </div>
+<section class="sec alt">
+<div class="w">
+<h2 class="h2" style="text-align:center;margin-bottom:10px">O que está no <span class="grad">Mapa</span></h2>
+<p class="mut" style="margin:0 auto 36px;max-width:640px;text-align:center">Seis passos, na ordem do raciocínio, com as fórmulas de compensação e um caso resolvido no fim.</p>
+<ol class="passos">
+<li><strong>pH</strong>Acidemia, alcalemia ou pH dentro da faixa.</li>
+<li><strong>Distúrbio primário</strong>PaCO₂ e HCO₃⁻: qual das duas explica o pH.</li>
+<li><strong>Compensação esperada</strong>As fórmulas para saber se a resposta é a esperada ou se há um segundo distúrbio.</li>
+<li><strong>Ânion gap</strong>Quando calcular e como corrigir pela albumina.</li>
+<li><strong>Delta-delta</strong>Para enxergar o distúrbio escondido atrás do primeiro.</li>
+<li><strong>Oxigenação</strong>PaO₂, relação PaO₂/FiO₂ e o que ela mostra, inclusive na CEC.</li>
+</ol>
+<p class="small" style="margin:24px auto 0;max-width:760px;text-align:center;color:#8b95a7">Material de estudo. Valores de referência variam entre laboratórios, e o Mapa não substitui avaliação clínica nem os protocolos da sua instituição.</p>
+</div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2>Quem preparou</h2>
-    <p><strong>Prof. Elio Carvalho</strong>, perfusionista e professor de Fisiologia e Circulação Extracorpórea, ex-presidente da SBCEC e hoje conselheiro. É o mesmo raciocínio que ele usa na Imersão em Gasometria 2.0.</p>
-    <a class="btn sec" href="#m-nome">Quero o Mapa grátis</a>
-  </div>
+<section class="sec">
+<div class="card" style="max-width:980px;margin:0 auto;border-radius:24px;padding:36px;display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+<img src="../assets/img/elio-terno.webp" alt="Prof. Elio Carvalho" width="200" height="200" style="width:200px;height:200px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #8b3cf8;box-shadow:0 0 40px -8px rgba(139,60,248,.8);margin:0 auto">
+<div style="flex:1 1 380px">
+<div class="tag" style="color:#e0244f;letter-spacing:.06em">QUEM PREPAROU</div>
+<h2 style="margin:6px 0 12px;font-size:28px;color:#fff">Prof. Elio Carvalho</h2>
+<p class="mut" style="margin:0 0 14px;font-size:16px">Perfusionista do HC Unicamp, coordenador e professor do Centro de Perfusionistas Unicamp. Especialista titulado pela SBCEC e pela ALAP, especialista em ECMO, gasometria e fisiologia aplicada. Mestre em Pediatria e especialista em CEC neonatal. Atual conselheiro da SBCEC.</p>
+<p style="margin:0 0 18px;font-size:13px;color:#8b95a7">Material e cursos são iniciativas privadas do Prof. Elio Carvalho e não representam endosso de instituições.</p>
+<a class="btn" href="#baixar">Quero o Mapa grátis →</a>
+</div>
+</div>
 </section>
 </main>
-<footer class="rodape"><div class="wrap">
-  <p><a href="../privacidade/">Política de privacidade</a><a href="mailto:emcecpelobrasil@gmail.com">emcecpelobrasil@gmail.com</a></p>
-  <p>© <span data-ano>2026</span> Prof. Elio Carvalho · EM CEC. Conteúdo educacional; não substitui formação reconhecida nem orientação clínica.</p>
-</div></footer>
+
+<footer style="padding:32px 20px;text-align:center;font-size:13px;color:#8b95a7;border-top:1px solid #23232c">
+<p style="margin:0 0 6px"><a href="../privacidade/">Política de privacidade</a> · emcecpelobrasil@gmail.com</p>
+<p style="margin:0">© <span data-ano>2026</span> Prof. Elio Carvalho · EM CEC. Conteúdo educacional; não substitui formação reconhecida nem orientação clínica.</p>
+</footer>
 <script src="../assets/central.js"></script>
 </body>
 </html>
