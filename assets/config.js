@@ -18,7 +18,7 @@ window.EMCEC = {
   CHECKOUT_COMBO: "https://pay.hotmart.com/V108882355J", // Página de pagamento da Hotmart (Hotlink principal)
 
   // Relacionamento
-  CANAL_WHATSAPP: "",       // link do Canal do WhatsApp, ex.: "https://whatsapp.com/channel/..."
+  CANAL_WHATSAPP: "https://chat.whatsapp.com/GAtBVoVIITqAy8JQsTkxpp", // comunidade gratuita do EM CEC no WhatsApp (leads e público geral)
   EMAIL_CONTATO: "emcecpelobrasil@gmail.com",
   WHATS_SUPORTE: "5519998671311",
 
