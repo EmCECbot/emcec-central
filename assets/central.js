@@ -24,9 +24,11 @@
 
   /* ---------- Links para o checkout com as UTMs ---------- */
   function montarCheckout() {
-    var base = C.CHECKOUT_COMBO;
+    /* data-checkout vazio = Combo (respeita COMBO_ABERTO); data-checkout="CHAVE" = link em config.js */
     document.querySelectorAll("[data-checkout]").forEach(function (a) {
-      if (!base || !C.COMBO_ABERTO) { a.hidden = true; return; }
+      var chave = a.getAttribute("data-checkout");
+      var base = chave ? C[chave] : C.CHECKOUT_COMBO;
+      if (!base || (!chave && !C.COMBO_ABERTO)) { a.hidden = true; return; }
       var url = new URL(base);
       var u = utms();
       UTM.forEach(function (k) { if (u[k]) url.searchParams.set(k, u[k]); });
@@ -35,12 +37,9 @@
       a.href = url.toString();
       a.addEventListener("click", function () { evento("InitiateCheckout"); });
     });
-    document.querySelectorAll("[data-se-fechado]").forEach(function (el) {
-      el.hidden = !!(base && C.COMBO_ABERTO);
-    });
-    document.querySelectorAll("[data-se-aberto]").forEach(function (el) {
-      el.hidden = !(base && C.COMBO_ABERTO);
-    });
+    var comboOn = !!(C.CHECKOUT_COMBO && C.COMBO_ABERTO);
+    document.querySelectorAll("[data-se-fechado]").forEach(function (el) { el.hidden = comboOn; });
+    document.querySelectorAll("[data-se-aberto]").forEach(function (el) { el.hidden = !comboOn; });
   }
 
   /* ---------- Pixels (só depois do aceite) ---------- */
