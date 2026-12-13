@@ -23,11 +23,11 @@ window.EMCEC = {
   CHECKOUT_GASO_ANUAL: "https://pay.hotmart.com/T108933243J",               // Imersão em Gasometria 2.0 Assinatura (9240414)
   CHECKOUT_GASO_VITALICIO: "https://pay.hotmart.com/T108879679B",           // Imersão em Gasometria 2.0 Vitalício (9205238)
 
-  // E-books · Coleção Primeiros Passos na Perfusão (Hotmart 9248964, 9248980, 9248993 + combo)
-  CHECKOUT_EBOOK_1: "",      // 5 Passos para Você Ser Perfusionista, R$ 19,90
-  CHECKOUT_EBOOK_2: "",      // Guia de Estudo para o Centro Formador, R$ 19,90
-  CHECKOUT_EBOOK_3: "",      // Os 7 Atributos para Ser Perfusionista, R$ 19,90
-  CHECKOUT_EBOOK_COMBO: "",  // Combo dos 3 e-books, R$ 29,90
+  // E-books · Coleção Primeiros Passos na Perfusão (Hotmart 9248964, 9248980, 9248993; coleção dos 3 = 9249110)
+  CHECKOUT_EBOOK_1: "https://pay.hotmart.com/B108946617P",      // 5 Passos para Você Ser Perfusionista, R$ 19,90
+  CHECKOUT_EBOOK_2: "https://pay.hotmart.com/D108946641F",      // Guia de Estudo para o Centro Formador, R$ 19,90
+  CHECKOUT_EBOOK_3: "https://pay.hotmart.com/E108946663F",      // Os 7 Atributos para Ser Perfusionista, R$ 19,90
+  CHECKOUT_EBOOK_COMBO: "https://pay.hotmart.com/E108946837J",  // Combo dos 3 e-books, R$ 29,90
 
   // Relacionamento
   CANAL_WHATSAPP: "https://chat.whatsapp.com/GAtBVoVIITqAy8JQsTkxpp", // comunidade gratuita do EM CEC no WhatsApp (leads e público geral)
