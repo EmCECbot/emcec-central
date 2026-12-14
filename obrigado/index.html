@@ -5,56 +5,116 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Tudo certo | Prof. Elio Carvalho</title>
-<link rel="stylesheet" href="../assets/estilo.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="../assets/config.js"></script>
+<style>
+:root{--azul:#0b3a82;--azul2:#1557d6;--azul-claro:#eaf1fd;--vermelho:#d40000;--ink:#0d1a2b;--sub:#4a5a70;--linha:#dbe3ef}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--azul2)}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.faixa{height:6px;background:linear-gradient(90deg,var(--azul2) 0 50%,var(--vermelho) 50% 100%)}
+header{border-bottom:1px solid var(--linha);background:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+header img{height:54px;width:auto}
+header span{font-weight:600;color:var(--sub);font-size:15px}
+.hero{background:radial-gradient(700px 380px at 100% 0%,rgba(21,87,214,.12),transparent 70%),radial-gradient(600px 360px at 0% 100%,rgba(212,0,0,.08),transparent 70%),#f6f9ff;padding:clamp(36px,6vw,72px) 0}
+.hero .w{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.ok{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--azul)}
+.ok i{width:20px;height:20px;border-radius:50%;background:#1a9b55;color:#fff;font-style:normal;display:grid;place-items:center;font-size:13px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:16px 0 14px;letter-spacing:-.02em;color:var(--ink)}
+h1 em{font-style:normal;color:var(--vermelho)}
+.lead{font-size:19px;color:var(--sub);margin:0 0 24px;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:12px;border:0;color:#fff!important;text-decoration:none;font:700 18px/1.2 Outfit,sans-serif;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.vermelho{background:var(--vermelho);box-shadow:0 12px 30px -12px rgba(212,0,0,.7)}
+.btn.azul{background:var(--azul2);box-shadow:0 12px 30px -12px rgba(21,87,214,.7)}
+.btn.verde{background:#1a9b55;box-shadow:0 12px 30px -12px rgba(26,155,85,.6)}
+.nota{font-size:14px;color:var(--sub);margin:14px 0 0}
+.capa{flex:0 1 280px;max-width:280px;margin:0 auto;position:relative}
+.capa img{width:100%;border-radius:14px;border:1px solid var(--linha);box-shadow:0 30px 70px -25px rgba(11,58,130,.45);transform:rotate(-2deg)}
+.capa::after{content:"";position:absolute;inset:auto -10px -10px auto;width:90px;height:90px;border-radius:50%;background:var(--vermelho);opacity:.12;z-index:-1}
+.sec{padding:clamp(40px,6vw,72px) 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.card{border-radius:20px;padding:28px;border:1px solid var(--linha);background:#fff;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font-size:26px;line-height:1.15;font-weight:800}
+.card p{margin:0;color:var(--sub)}
+.card .tag{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.card.desm{background:linear-gradient(135deg,#0b3a82,#1557d6);color:#fff;border:0;position:relative;overflow:hidden}
+.card.desm p{color:#dbe7ff}
+.card.desm .tag{color:#ffd1d1}
+.card.desm .foto{position:absolute;right:-30px;bottom:-20px;width:190px;opacity:.22;border-radius:50%}
+.card.desm .btn{background:#fff;color:var(--vermelho)!important;align-self:flex-start;margin-top:auto}
+.card.com .tag{color:#1a9b55}
+.card.com .btn{align-self:flex-start;margin-top:auto}
+footer{border-top:1px solid var(--linha);padding:26px 20px;text-align:center;font-size:13px;color:var(--sub)}
+</style>
 </head>
 <body>
-<header class="topo"><div class="wrap"><a class="marca" href="../"><i></i>Prof. Elio Carvalho · EM CEC</a></div></header>
-<main class="band"><div class="wrap" style="max-width:760px">
+<div class="faixa"></div>
+<header><div class="w"><img src="../assets/img/logo-emcec-oficial.png" alt="EM CEC DIGITAL"><span>Prof. Elio Carvalho</span></div></header>
 
-  <div id="mapa" hidden>
-    <h1>Seu Mapa da Gasometria está aqui</h1>
-    <p class="lead">Baixe agora. Uma cópia do link também vai para o seu e-mail; se não aparecer, confira o spam e as promoções.</p>
-    <p><a class="btn" href="../materiais/mapa-da-gasometria.pdf" target="_blank" rel="noopener">Baixar o Mapa (PDF)</a></p>
-    <p class="nota">Material de estudo. Não substitui avaliação clínica nem os protocolos da sua instituição.</p>
-  </div>
+<main>
+<section class="hero"><div class="w">
+  <div style="flex:1 1 440px">
+    <span class="ok"><i>✓</i>Cadastro confirmado</span>
 
-  <div id="mapaperf" hidden>
-    <h1>Seu Mapa da Perfusão está aqui</h1>
-    <p class="lead">Baixe agora. Uma cópia do link também vai para o seu e-mail; se não aparecer, confira o spam e as promoções.</p>
-    <p><a class="btn" href="../materiais/mapa-da-perfusao.pdf" target="_blank" rel="noopener">Baixar o Mapa da Perfusão (PDF)</a></p>
-    <div class="card" style="margin-top:22px">
-      <h2 style="font-size:22px">Conheça o Desmistificando a Perfusão</h2>
-      <p>Aula inédita contando tudo sobre a área: o que o perfusionista faz, como é a formação e o caminho para chegar lá.</p>
-      <a class="btn" href="https://emcecpelobrasil.kpages.online/desmistificando-a-perfusao-f014f9f3-488e-436e-88d9-558a50d2612f?utm_source=site&amp;utm_medium=obrigado&amp;utm_campaign=mapa-perfusao" target="_blank" rel="noopener">Quero assistir à aula</a>
+    <div id="mapaperf" hidden>
+      <h1>Seu <em>Mapa da Perfusão</em> está aqui</h1>
+      <p class="lead">Baixe agora. O link também foi para o seu e-mail; se não aparecer, confira o spam e a aba promoções.</p>
+      <a class="btn vermelho" href="../materiais/mapa-da-perfusao.pdf" target="_blank" rel="noopener">Baixar o Mapa da Perfusão (PDF)</a>
+      <p class="nota">Material educativo. Confira sempre as regras atuais no site da SBCEC e no conselho da sua profissão.</p>
     </div>
-    <p class="nota">Material educativo. Confira sempre as regras atuais no site da SBCEC e no conselho da sua profissão.</p>
-  </div>
 
-  <div id="combo" hidden>
-    <h1>Pronto, você vai ser avisado</h1>
-    <p class="lead">Quando o Combo Vitalício EM CEC DIGITAL + Imersão em Gasometria 2.0 abrir, você recebe o aviso por e-mail antes do anúncio nas redes.</p>
-  </div>
+    <div id="mapa" hidden>
+      <h1>Seu <em>Mapa da Gasometria</em> está aqui</h1>
+      <p class="lead">Baixe agora. Uma cópia do link também vai para o seu e-mail; se não aparecer, confira o spam e as promoções.</p>
+      <a class="btn vermelho" href="../materiais/mapa-da-gasometria.pdf" target="_blank" rel="noopener">Baixar o Mapa (PDF)</a>
+      <p class="nota">Material de estudo. Não substitui avaliação clínica nem os protocolos da sua instituição.</p>
+    </div>
 
-  <div id="geral" hidden>
-    <h1>Recebido, obrigado</h1>
-    <p class="lead">Seu contato foi registrado.</p>
-  </div>
+    <div id="combo" hidden>
+      <h1>Pronto, você <em>vai ser avisado</em></h1>
+      <p class="lead">Quando o Combo Vitalício EM CEC DIGITAL + Imersão em Gasometria 2.0 abrir, você recebe o aviso por e-mail antes do anúncio nas redes.</p>
+    </div>
 
-  <div id="canal" class="card" style="margin-top:28px" hidden>
-    <h2 style="font-size:24px">Entre na comunidade gratuita do EM CEC no WhatsApp</h2>
+    <div id="geral" hidden>
+      <h1>Recebido, <em>obrigado</em></h1>
+      <p class="lead">Seu contato foi registrado.</p>
+    </div>
+  </div>
+  <div class="capa" id="capa-mapaperf" hidden><img src="../assets/img/mapa-perfusao-capa.webp" alt="Capa do Mapa da Perfusão" width="620" height="877"></div>
+  <div class="capa" id="capa-mapa" hidden><img src="../assets/img/mapa-capa.webp" alt="Capa do Mapa da Gasometria" width="620" height="878"></div>
+</div></section>
+
+<section class="sec"><div class="w cards">
+  <div class="card desm" id="desm" hidden>
+    <img class="foto" src="../assets/img/elio-cec.webp" alt="">
+    <span class="tag">Próximo passo</span>
+    <h2>Conheça o Desmistificando a Perfusão</h2>
+    <p>Aula inédita contando tudo sobre a área: o que o perfusionista faz, como é a formação e o caminho para chegar lá.</p>
+    <a class="btn" href="https://emcecpelobrasil.kpages.online/desmistificando-a-perfusao-f014f9f3-488e-436e-88d9-558a50d2612f?utm_source=site&amp;utm_medium=obrigado&amp;utm_campaign=mapa-perfusao" target="_blank" rel="noopener">Quero assistir à aula →</a>
+  </div>
+  <div class="card com" id="canal" hidden>
+    <span class="tag">Comunidade gratuita</span>
+    <h2>Entre na comunidade do EM CEC no WhatsApp</h2>
     <p>A maior comunidade gratuita de perfusão, com mais de 800 pessoas: avisos de aulas abertas, materiais e novidades do EM CEC.</p>
-    <a class="btn" id="canal-link" href="#" rel="noopener" target="_blank">Entrar na comunidade</a>
+    <a class="btn verde" id="canal-link" href="#" rel="noopener" target="_blank">Entrar na comunidade</a>
   </div>
+</div></section>
+</main>
 
-</div></main>
-<footer class="rodape"><div class="wrap"><p><a href="../privacidade/">Política de privacidade</a></p></div></footer>
+<footer><a href="../privacidade/">Política de privacidade</a> · © <span data-ano>2026</span> Prof. Elio Carvalho · EM CEC</footer>
 <script src="../assets/central.js"></script>
 <script>
 {
   const p = new URLSearchParams(location.search).get("p");
   const id = p === "mapa-gasometria" ? "mapa" : p === "mapa-perfusao" ? "mapaperf" : p === "combo-vitalicio" ? "combo" : "geral";
   document.getElementById(id).hidden = false;
+  if (id === "mapaperf") { document.getElementById("capa-mapaperf").hidden = false; document.getElementById("desm").hidden = false; }
+  if (id === "mapa") document.getElementById("capa-mapa").hidden = false;
   const url = (window.EMCEC || {}).CANAL_WHATSAPP;
   if (url && /^https:\/\//.test(url)) {
     document.getElementById("canal-link").href = url;
