@@ -19,6 +19,13 @@
     <p class="nota">Material de estudo. Não substitui avaliação clínica nem os protocolos da sua instituição.</p>
   </div>
 
+  <div id="mapaperf" hidden>
+    <h1>Seu Mapa da Perfusão está aqui</h1>
+    <p class="lead">Baixe agora. Uma cópia do link também vai para o seu e-mail; se não aparecer, confira o spam e as promoções.</p>
+    <p><a class="btn" href="../materiais/mapa-da-perfusao.pdf" target="_blank" rel="noopener">Baixar o Mapa da Perfusão (PDF)</a></p>
+    <p class="nota">Material educativo. Confira sempre as regras atuais no site da SBCEC e no conselho da sua profissão.</p>
+  </div>
+
   <div id="combo" hidden>
     <h1>Pronto, você vai ser avisado</h1>
     <p class="lead">Quando o Combo Vitalício EM CEC DIGITAL + Imersão em Gasometria 2.0 abrir, você recebe o aviso por e-mail antes do anúncio nas redes.</p>
@@ -41,7 +48,7 @@
 <script>
 {
   const p = new URLSearchParams(location.search).get("p");
-  const id = p === "mapa-gasometria" ? "mapa" : p === "combo-vitalicio" ? "combo" : "geral";
+  const id = p === "mapa-gasometria" ? "mapa" : p === "mapa-perfusao" ? "mapaperf" : p === "combo-vitalicio" ? "combo" : "geral";
   document.getElementById(id).hidden = false;
   const url = (window.EMCEC || {}).CANAL_WHATSAPP;
   if (url && /^https:\/\//.test(url)) {
