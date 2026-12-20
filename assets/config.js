@@ -23,6 +23,8 @@ window.EMCEC = {
   CHECKOUT_GASO_ANUAL: "https://pay.hotmart.com/T108933243J",               // Imersão em Gasometria 2.0 Assinatura (9240414)
   CHECKOUT_GASO_VITALICIO: "https://pay.hotmart.com/T108879679B",           // Imersão em Gasometria 2.0 Vitalício (9205238)
 
+  CHECKOUT_DESMIST: "https://pay.hotmart.com/C108738652I",               // Desmistificando a Perfusão (9116542), R$ 97 ou 3x
+
   // E-books · Coleção Primeiros Passos na Perfusão (Hotmart 9248964, 9248980, 9248993; coleção dos 3 = 9249110)
   CHECKOUT_EBOOK_1: "https://pay.hotmart.com/B108946617P",      // 5 Passos para Você Ser Perfusionista, R$ 19,90
   CHECKOUT_EBOOK_2: "https://pay.hotmart.com/D108946641F",      // Guia de Estudo para o Centro Formador, R$ 19,90

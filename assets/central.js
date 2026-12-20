@@ -32,8 +32,10 @@
       var url = new URL(base);
       var u = utms();
       UTM.forEach(function (k) { if (u[k]) url.searchParams.set(k, u[k]); });
-      if (u.utm_source) url.searchParams.set("src", u.utm_source);
-      if (u.utm_campaign) url.searchParams.set("sck", u.utm_campaign);
+      /* src e sck sempre preenchidos: sobrescrevem qualquer padrão da Hotmart (ex.: src=teste) */
+      var pagina = (location.pathname.split("/").filter(Boolean)[0] || "central").slice(0, 60);
+      url.searchParams.set("src", (u.utm_source || "site").slice(0, 60));
+      url.searchParams.set("sck", (u.utm_campaign || pagina).slice(0, 60));
       a.href = url.toString();
       a.addEventListener("click", function () { evento("InitiateCheckout"); });
     });
@@ -55,6 +57,7 @@
         if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0;
         t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
       fbq("init", C.META_PIXEL_ID); fbq("track", "PageView");
+      compra();
     }
     if (C.GOOGLE_TAG_ID) {
       carregarScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(C.GOOGLE_TAG_ID));
@@ -84,6 +87,19 @@
     try { if (window.ttq) ttq.track(nome === "Lead" ? "SubmitForm" : "InitiateCheckout"); } catch (e) {}
   }
   window.emcecEvento = evento;
+
+  /* ---------- Compra (páginas de boas-vindas) ----------
+     A página define window.EMCEC_COMPRA = {produto, valor, moeda}. O Purchase sai uma vez por produto
+     neste navegador, só com o aceite de cookies (o mesmo dos outros eventos). */
+  function compra() {
+    var c = window.EMCEC_COMPRA;
+    if (!c || !window.fbq) return;
+    var chave = "emcec_compra_" + c.produto;
+    if (ler(chave)) return;
+    var dados = { currency: c.moeda || "BRL", content_name: c.produto, content_type: "product" };
+    if (c.valor) dados.value = c.valor;
+    try { fbq("track", "Purchase", dados, { eventID: chave + "_" + new Date().toISOString().slice(0, 10) }); gravar(chave, Date.now()); } catch (e) {}
+  }
 
   /* ---------- Banner de cookies ---------- */
   function banner() {

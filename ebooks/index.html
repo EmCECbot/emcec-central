@@ -82,6 +82,12 @@ form.lead a{color:#4f06d6}
 .combo .de{text-decoration:line-through;color:#8b95a7;font-size:18px}
 .combo .por{font-size:46px;font-weight:800;color:#fff;line-height:1}
 .btn.ghost{background:transparent;border:1.5px solid #8b3cf8;box-shadow:none}
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.galeria figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid #2c2c38;aspect-ratio:3/4;background:#0b1020}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.galeria figure:hover img{transform:scale(1.04)}
+.galeria figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(5,8,20,.92));color:#fff;font-weight:600;font-size:14px;line-height:1.3}
 </style>
 </head>
 <body>
@@ -109,6 +115,19 @@ form.lead a{color:#4f06d6}
 </div>
 </section>
 
+<section class="sec">
+<div class="w">
+<h2 class="h2" style="text-align:center;margin-bottom:10px">É aqui que você <span class="grad">quer chegar</span></h2>
+<p class="mut" style="margin:0 auto 32px;max-width:680px;text-align:center">A sala de cirurgia, a máquina, a equipe. Os e-books mostram o caminho até ela, sem atalho e sem ilusão.</p>
+<div class="galeria">
+<figure><img src="../assets/img/perfusao/cec-equipe.webp" alt="Perfusionistas conduzindo a circulação extracorpórea" loading="lazy"><figcaption>A rotina do perfusionista na sala</figcaption></figure>
+<figure><img src="../assets/img/perfusao/cec-maquina.webp" alt="Máquina de circulação extracorpórea" loading="lazy"><figcaption>A máquina que mantém a vida durante a cirurgia</figcaption></figure>
+<figure><img src="../assets/img/perfusao/elio-oxigenador.webp" alt="Prof. Elio Carvalho ensinando com um oxigenador" loading="lazy"><figcaption>Formação: estudo, prática e método</figcaption></figure>
+<figure><img src="../assets/img/perfusao/elio-palestra.webp" alt="Prof. Elio Carvalho dando aula" loading="lazy"><figcaption>Aula com quem vive a perfusão</figcaption></figure>
+</div>
+</div>
+</section>
+
 <section id="ebooks" class="sec alt">
 <div class="w">
 <h2 class="h2" style="text-align:center;margin-bottom:10px">3 perguntas. <span class="grad">3 e-books.</span></h2>
@@ -132,7 +151,7 @@ form.lead a{color:#4f06d6}
 
 <section id="combo" class="sec">
 <div class="combo">
-<img src="../assets/img/ebooks/colecao-1200.png" alt="Coleção com os 3 e-books" width="1200" height="1200" loading="lazy" style="width:min(100%,340px);height:auto;align-self:center;flex:0 1 340px;border-radius:18px;margin:0 auto">
+<img src="../assets/img/perfusao/ebooks-arte.webp" alt="Coleção Primeiros Passos na Perfusão com os 3 e-books" width="880" height="1100" loading="lazy" style="width:min(100%,340px);height:auto;align-self:center;flex:0 1 340px;border-radius:18px;margin:0 auto">
 <div style="flex:1 1 360px">
 <div class="tag" style="color:#e0244f;letter-spacing:.06em">COMBO · OS 3 E-BOOKS</div>
 <h2 style="margin:6px 0 14px;font-size:clamp(28px,4vw,36px);color:#fff">Leve a coleção completa</h2>
@@ -147,7 +166,7 @@ form.lead a{color:#4f06d6}
 
 <section class="sec alt">
 <div class="card" style="max-width:980px;margin:0 auto;border-radius:24px;padding:36px;display:flex;flex-wrap:wrap;gap:32px;align-items:center">
-<img src="../assets/img/elio-terno.webp" alt="Prof. Elio Carvalho" width="220" height="220" style="width:220px;height:220px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #8b3cf8;box-shadow:0 0 40px -8px rgba(139,60,248,.8);margin:0 auto">
+<img src="../assets/img/perfusao/elio-scrubs.webp" alt="Prof. Elio Carvalho" width="220" height="220" loading="lazy" style="width:220px;height:220px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #8b3cf8;box-shadow:0 0 40px -8px rgba(139,60,248,.8);margin:0 auto">
 <div style="flex:1 1 380px">
 <div class="tag" style="color:#e0244f;letter-spacing:.06em">QUEM ESCREVE</div>
 <h2 style="margin:6px 0 12px;font-size:30px;color:#fff">Prof. Elio Carvalho</h2>
