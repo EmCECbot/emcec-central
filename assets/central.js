@@ -44,7 +44,7 @@
     document.querySelectorAll("[data-se-aberto]").forEach(function (el) { el.hidden = !comboOn; });
   }
 
-  /* ---------- Pixels (só depois do aceite) ---------- */
+  /* ---------- Pixels (desde a abertura, até a pessoa recusar) ---------- */
   var pixelsOn = false;
   function carregarScript(src) {
     var s = document.createElement("script"); s.async = true; s.src = src;
@@ -101,21 +101,32 @@
     try { fbq("track", "Purchase", dados, { eventID: chave + "_" + new Date().toISOString().slice(0, 10) }); gravar(chave, Date.now()); } catch (e) {}
   }
 
+  function recusar() {
+    pixelsOn = false;
+    try { if (window.fbq) fbq("consent", "revoke"); } catch (e) {}
+    try { if (window.gtag) gtag("consent", "update", { analytics_storage: "denied", ad_storage: "denied" }); } catch (e) {}
+    try { if (window.ttq && ttq.disableCookie) ttq.disableCookie(); } catch (e) {}
+  }
+
   /* ---------- Banner de cookies ---------- */
   function banner() {
     var temPixel = C.META_PIXEL_ID || C.GOOGLE_TAG_ID || C.TIKTOK_PIXEL_ID;
     var escolha = ler("emcec_cookies");
     if (escolha === "sim") { ligarPixels(); return; }
     if (escolha === "nao" || !temPixel) return;
+    /* Sem escolha ainda: a medição começa ao abrir a página (decisão do Elio, 20/12/2026);
+       o aviso continua e "Só os essenciais" desliga tudo na hora e nas próximas visitas. */
+    ligarPixels();
     var b = document.createElement("div");
     b.className = "cookies"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Cookies");
-    b.innerHTML = '<p>Usamos cookies de medição (Meta, Google e TikTok) para entender de onde vêm as visitas e melhorar os anúncios. Você escolhe. <a href="' + raiz() + 'privacidade/">Política de privacidade</a></p>' +
+    b.innerHTML = '<p>Usamos cookies de medição (Meta, Google e TikTok) para entender de onde vêm as visitas e melhorar os anúncios. Se preferir, clique em “Só os essenciais” e a medição é desligada. <a href="' + raiz() + 'privacidade/">Política de privacidade</a></p>' +
       '<div><button type="button" class="btn sec" data-c="nao">Só os essenciais</button><button type="button" class="btn" data-c="sim">Aceitar</button></div>';
     b.addEventListener("click", function (ev) {
       var v = ev.target.getAttribute && ev.target.getAttribute("data-c");
       if (!v) return;
       gravar("emcec_cookies", v); b.remove();
       if (v === "sim") ligarPixels();
+      else recusar();
     });
     document.body.appendChild(b);
   }
