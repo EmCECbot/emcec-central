@@ -73,7 +73,7 @@ const acts={
  fav:async v=>{const s=await favorito(achar(v));await manter();toast(s?'Artigo salvo.':'Artigo removido dos salvos.')},sair:async()=>{await sair();go('inicio');render()},
  mail:v=>{dialog.innerHTML=`<div class="greet"><h2>E-mail do dia</h2>${btn('Fechar','close','secondary small')}</div>${mail(achar(v).cheio)}`;dialog.showModal()},
  retirar:async v=>{await retirar(achar(v));await render();toast('Edição retirada do ar.')}};
-document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const s=b.dataset.act,i=s.indexOf(':');try{await acts[i<0?s:s.slice(0,i)]?.(i<0?undefined:s.slice(i+1))}catch(e){toast(erro(e))}});
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const s=b.dataset.act,i=s.indexOf(':');b.disabled=true;try{await acts[i<0?s:s.slice(0,i)]?.(i<0?undefined:s.slice(i+1))}catch(e){toast(erro(e))}finally{b.disabled=false}});
 document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,d=Object.fromEntries(new FormData(f)),b=f.querySelector('button');b.disabled=true;
  try{if(f.id==='entrar'){await entrar(d.email.trim(),d.senha);await carregar();go('home')}
   else if(f.id==='criar'){await criar(d.nome.trim(),d.email.trim(),d.senha);go('confirme')}
