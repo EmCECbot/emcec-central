@@ -1,6 +1,6 @@
-import {ABERTO} from './config.js';
-import {st,retorno,carregar,abrir,entrar,criar,esqueci,novaSenha,sair,favorito,preferencia,assinatura,importar,publicar,retirar,editor,acesso} from './dados.js';
-import {E,date,btn,mindmap,ribbons,views,tabs,mail} from './leitura.js';
+import {ABERTO} from './config.js?v=5e1c722d';
+import {st,retorno,carregar,abrir,entrar,criar,esqueci,novaSenha,sair,favorito,preferencia,assinatura,importar,publicar,retirar,editor,acesso} from './dados.js?v=5e1c722d';
+import {E,date,btn,mindmap,ribbons,views,tabs,mail} from './leitura.js?v=5e1c722d';
 const root=document.querySelector('#app'),dialog=document.querySelector('#dialog');
 const TEMAS=['CEC','ECMO','Gasometria','Neonatal e pediátrica','Anticoagulação','Fisiologia'];
 const none=()=>({category:'',year:'',journal:'',studyType:'',impact:'',editionDate:''});
@@ -19,7 +19,7 @@ const erro=e=>{const m=String(e?.message||e),c=e?.code||'';if(m.startsWith('pag_
  if(/saving new user|cadastro_fechado/i.test(m))return 'O cadastro ainda está fechado para este e-mail.';if(/rate limit|429/i.test(m+c))return 'Muitas tentativas seguidas. Espere alguns minutos.';
  if(/password/i.test(m)&&/least|weak|short/i.test(m+c))return 'Senha fraca. Use pelo menos 8 caracteres, com letras e números.';if(/different from the old/i.test(m))return 'Escolha uma senha diferente da anterior.';
  if(/Failed to fetch|network/i.test(m))return 'Sem conexão com o servidor. Confira a internet e tente de novo.';if(/articles_edition_key/.test(m))return 'Já existe outra edição aprovada para essa data.';if(/articles_(doi|pmid)_key/.test(m))return 'Este artigo já está cadastrado.';
- return /^(Esta|Falta|Texto|Somente|O arquivo)/.test(m)?m+'.':'Não deu certo. Tente de novo em instantes.'};
+ return /^(Esta|Falta|Texto|Somente|O arquivo)/.test(m)?m.replace(/\.?$/,'.'):'Não deu certo. Tente de novo em instantes.'};
 const navs=[['home','⌂','Início'],['biblioteca','▤','Biblioteca'],['salvos','♡','Salvos'],['perfil','◉','Perfil']],navE=[['editorial','▦','Editorial'],['home','⌂','Leitura']];
 function shell(title,body,ed){const n=ed?navE:navs,p=route()[0],nome=st.profile?.name||st.user?.email||'',nb=([r,i,t],c)=>`<button class="${c} ${p===r?'active':''}" data-act="go:${r}"><span class="sym">${i}</span>${t}</button>`;
  return `<div class="shell"><aside class="side">${brand()}<nav>${n.map(x=>nb(x,'navlink')).join('')}</nav><div class="side-footer">${editor()&&!ed?btn('Painel do editor','go:editorial','navlink'):''}${btn('Sair','sair','navlink')}</div></aside><main class="main"><div class="top"><span class="crumb">${E(title)}</span>${brand()}<div class="profile"><span>${E(nome)}</span><span class="avatar">${E(nome.slice(0,2).toUpperCase())}</span>${editor()&&!ed?btn('Editor','go:editorial','secondary small'):''}</div></div>${aviso()}<div class="content">${body}</div></main><nav class="mobile">${n.map(x=>nb(x,'')).join('')}</nav></div>`}
