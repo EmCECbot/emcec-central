@@ -1,4 +1,4 @@
-import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=5e1c722d';
+import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=7a3d5a0d';
 // Link de e-mail (confirmacao ou nova senha) volta com dados depois do #: guardar antes que a biblioteca limpe.
 const volta=new URLSearchParams(location.hash.slice(1));
 export const retorno={tipo:volta.get('type'),erro:volta.get('error_code')||volta.get('error')};
@@ -36,6 +36,7 @@ export async function favorito(a){const tem=st.favs.has(a.uid),t=sb.from('favori
 export async function preferencia(enabled){ok(await sb.from('newsletter_preferences').update({enabled}).eq('profile_id',st.user.id));st.pref={enabled}}
 export async function assinatura(corpo){const {data,error}=await sb.functions.invoke('assinatura',{body:corpo});
  if(error){let c='falha';try{c=(await error.context.json()).erro||c}catch{}const e=new Error('pag_'+c);throw e}return data}
+export async function pararEmails(token){const r=await fetch(SUPABASE_URL+'/functions/v1/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sair:token})});if(!r.ok)throw new Error(r.status===400?'link_sair':'Failed to fetch')}
 // Editor -------------------------------------------------------------
 export async function importar(j){
  if(!j||!j.id||!j.title||!Array.isArray(j.resumo)||!Array.isArray(j.critica)||!Array.isArray(j.pratica)||!j.map)throw new Error('O arquivo não tem as quatro partes da edição.');
