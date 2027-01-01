@@ -16,7 +16,7 @@ export async function carregar(){
  const id=session.user.id;st.user=session.user;
  const [p,s,n,a,f]=await Promise.all([
   sb.from('profiles').select('id,name,role').eq('id',id).maybeSingle(),
-  sb.from('subscriptions').select('plan,amount_cents,status,paid_through').eq('profile_id',id).order('paid_through',{ascending:false,nullsFirst:false}).limit(1).maybeSingle(),
+  sb.from('subscriptions').select('plan,amount_cents,status,paid_through').eq('profile_id',id).neq('status','expired').order('created_at',{ascending:false}).limit(1).maybeSingle(),
   sb.from('newsletter_preferences').select('enabled').eq('profile_id',id).maybeSingle(),
   sb.from('articles').select(COL).order('edition_date',{ascending:false,nullsFirst:false}).limit(500),
   sb.from('favorites').select('article_id')]).then(x=>x.map(ok));
@@ -34,6 +34,8 @@ export const sair=async()=>{await sb.auth.signOut({scope:'local'});limpa()};
 export async function favorito(a){const tem=st.favs.has(a.uid),t=sb.from('favorites');
  ok(tem?await t.delete().eq('article_id',a.uid):await t.insert({article_id:a.uid}));tem?st.favs.delete(a.uid):st.favs.add(a.uid);return !tem}
 export async function preferencia(enabled){ok(await sb.from('newsletter_preferences').update({enabled}).eq('profile_id',st.user.id));st.pref={enabled}}
+export async function assinatura(corpo){const {data,error}=await sb.functions.invoke('assinatura',{body:corpo});
+ if(error){let c='falha';try{c=(await error.context.json()).erro||c}catch{}const e=new Error('pag_'+c);throw e}return data}
 // Editor -------------------------------------------------------------
 export async function importar(j){
  if(!j||!j.id||!j.title||!Array.isArray(j.resumo)||!Array.isArray(j.critica)||!Array.isArray(j.pratica)||!j.map)throw new Error('O arquivo não tem as quatro partes da edição.');
