@@ -1,12 +1,14 @@
-import {ABERTO} from './config.js?v=53a43505';
-import {st,retorno,carregar,abrir,entrar,criar,esqueci,novaSenha,sair,favorito,preferencia,assinatura,pararEmails,importar,publicar,retirar,editor,dono,acesso,desiste,gratis,darAcesso,retirarAcesso} from './dados.js?v=53a43505';
-import {E,date,btn,mindmap,ribbons,views,tabs,mail} from './leitura.js?v=53a43505';
+import {ABERTO} from './config.js?v=178ca2bc';
+import {st,retorno,carregar,abrir,entrar,criar,esqueci,novaSenha,sair,favorito,preferencia,assinatura,pararEmails,importar,publicar,retirar,editor,dono,acesso,desiste,gratis,darAcesso,retirarAcesso} from './dados.js?v=178ca2bc';
+import {E,date,btn,mindmap,ribbons,views,tabs,mail} from './leitura.js?v=178ca2bc';
 const root=document.querySelector('#app'),dialog=document.querySelector('#dialog');
 const TEMAS=['CEC','ECMO','Gasometria','Neonatal e pediátrica','Anticoagulação','Fisiologia'];
 const none=()=>({category:'',year:'',journal:'',studyType:'',impact:'',editionDate:''});
 let filters=none(),query='',tab='resumo',timer,vez=0,destino='';
 const go=p=>{location.hash=p},route=()=>{const h=location.hash.replace(/^#\/?/,'');const i=h.indexOf('-');return i<0?[h||'inicio']:[h.slice(0,i),h.slice(i+1)]};
-function toast(s){const t=document.querySelector('#toast');t.textContent=s;t.style.display='block';clearTimeout(timer);timer=setTimeout(()=>t.style.display='none',4500)}
+const T=document.querySelector('#toast');
+// Com uma janela aberta, o aviso precisa ficar dentro dela para nao sair escondido atras.
+function toast(s){const t=T;(dialog.open?dialog:document.body).append(t);t.textContent=s;t.style.display='block';clearTimeout(timer);timer=setTimeout(()=>t.style.display='none',4500)}
 const close=()=>dialog.close();
 const hoje=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
 const live=a=>['publicado','corrigido'].includes(a.status)&&a.date&&a.date<=hoje();
@@ -81,7 +83,7 @@ async function render(){const n=++vez,[p,id]=route();
 const manter=async()=>{const y=scrollY;await render();scrollTo(0,y)};
 const espera=new URLSearchParams(location.search).get('pagamento')==='retorno';
 const acts={
- pagar:v=>{if(!st.user){go('criar');return}if(st.sub?.plan==='vitalicio'){toast('Você já tem acesso vitalício. Não precisa assinar.');return}dialog.innerHTML=`<div class="greet"><h2>Assinar por R$ ${v==='emcec'?'9,90':'19,90'} por mês</h2>${btn('Fechar','close','secondary small')}</div><form id="pagar" data-plano="${v}"><label>E-mail da sua conta Mercado Pago<input type="email" id="f-mp" name="mp" required value="${E(st.user.email)}"></label><p class="meta">Use o mesmo e-mail com que você entra no Mercado Pago. Se for outro, o pagamento pode ser recusado. Se você não tem conta lá, use o seu e-mail de sempre.</p><p>A cobrança é mensal e automática até você cancelar. O cancelamento fica no seu perfil, e o acesso vale até o fim do período pago. Você pode desistir em até 7 dias da primeira compra, com devolução do valor.</p><p class="meta">Ao continuar, você aceita os <a href="termos/" target="_blank" rel="noopener" style="text-decoration:underline">termos de uso</a>.</p><button class="dark">Ir para o Mercado Pago</button></form>`;dialog.showModal()},
+ pagar:v=>{if(!st.user){go('criar');return}if(st.sub?.plan==='vitalicio'){toast('Você já tem acesso vitalício. Não precisa assinar.');return}dialog.innerHTML=`<div class="greet"><h2>Assinar por R$ ${v==='emcec'?'9,90':'19,90'} por mês</h2>${btn('Fechar','close','secondary small')}</div><form id="pagar" data-plano="${v}"><label>E-mail da sua conta Mercado Pago<input type="email" id="f-mp" name="mp" required value="${E(st.user.email)}"></label><p class="meta">Use o mesmo e-mail com que você entra no Mercado Pago. Se for outro, o pagamento pode ser recusado. Se você não tem conta lá, use o seu e-mail de sempre.</p><p>A cobrança é mensal e automática até você cancelar. O cancelamento fica no seu perfil, e o acesso vale até o fim do período pago. Você pode desistir em até 7 dias da primeira compra, com devolução do valor.</p><p class="meta">Ao continuar, você aceita os <a href="termos/" target="_blank" rel="noopener" style="text-decoration:underline">termos de uso</a>.</p><div id="pag-erro" role="alert"></div><button class="dark">Ir para o Mercado Pago</button></form>`;if(!dialog.open)dialog.showModal()},
  cancelar:()=>{dialog.innerHTML=desiste()?`<h2>Cancelar a assinatura?</h2><p style="margin:14px 0">Você está nos 7 dias da primeira compra e pode escolher:</p><p><b>Receber ${reais(st.sub.amount_cents)} de volta.</b> O acesso termina agora.</p><p style="margin:10px 0 16px"><b>Só parar a renovação.</b> Você continua lendo até ${dt(st.sub.paid_through)}, sem devolução.</p><div class="actions">${btn('Cancelar e receber de volta','desistir2','danger')}${btn('Só parar a renovação','cancelar2','secondary')}${btn('Manter assinatura','close','secondary')}</div>`:`<h2>Cancelar a assinatura?</h2><p style="margin:14px 0">As próximas cobranças param. Seu acesso continua até ${st.sub?.paid_through?new Date(st.sub.paid_through).toLocaleDateString('pt-BR'):'o fim do período pago'}.</p><div class="actions">${btn('Confirmar cancelamento','cancelar2','danger')}${btn('Manter assinatura','close','secondary')}</div>`;dialog.showModal()},
  cancelar2:async()=>{await assinatura({acao:'cancelar'});close();await carregar();await render();toast('Assinatura cancelada. Não haverá novas cobranças.')},
  desistir:()=>{dialog.innerHTML=`<h2>Receber ${reais(st.sub.amount_cents)} de volta?</h2><p style="margin:14px 0">Seu acesso termina agora e o valor volta para o meio de pagamento que você usou.</p><div class="actions">${btn('Confirmar devolução','desistir2','danger')}${btn('Voltar','close','secondary')}</div>`;dialog.showModal()},
@@ -105,7 +107,7 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.tar
   else if(f.id==='pagar'){const x=await assinatura({acao:'assinar',plano:f.dataset.plano,email_mp:d.mp.trim()});if(!/^https:\/\/([a-z]+\.)*mercadopago\.com(\.br)?\//.test(x.url))throw new Error('pag_falha');location.href=x.url;return}
   else if(f.className==='acesso'){const t=f.dataset.tipo,x=await darAcesso(d.email,t);if(x.situacao!=='email')await render();toast({liberada:t==='vitalicio'?'Acesso vitalício liberado.':'Liberado até '+dt(x.ate)+'.',ja_assina:'Esta pessoa tem uma assinatura paga ativa. Ela precisa cancelar antes de receber acesso gratuito.',ja_vitalicio:'Esta pessoa já tem acesso vitalício.',email:'Confira o e-mail da pessoa.',aguardando:'Guardado. Copie o convite e mande para a pessoa.'}[x.situacao])}
   else if(f.id==='aprovar'){await publicar(achar(f.dataset.id));await render();toast('Edição aprovada.')}
- }catch(e){toast(erro(e))}finally{b.disabled=false}});
+ }catch(e){const q=f.id==='pagar'&&f.querySelector('#pag-erro');if(q){q.innerHTML=`<p class="pag-erro">${E(erro(e))}</p>${e.message==='pag_nao_aluno'?btn('Ver o plano de R$ 19,90','pagar:geral','secondary'):''}`;q.scrollIntoView({block:'nearest'})}else toast(erro(e))}finally{b.disabled=false}});
 document.addEventListener('input',ev=>{if(ev.target.id==='query'){query=ev.target.value;update()}});
 document.addEventListener('change',async ev=>{const t=ev.target;try{
  if(t.dataset.filter){filters[t.dataset.filter]=t.value;update()}
@@ -118,4 +120,4 @@ if(retorno.tipo==='recovery'&&st.user)history.replaceState(null,'','#senha');
 else if(retorno.tipo)history.replaceState(null,'',st.user?'#home':'#entrar');
 else if(retorno.erro)history.replaceState(null,'','#entrar');
 if(espera){history.replaceState(null,'',location.pathname+(st.user?'#perfil':'#entrar'));if(st.user)try{await assinatura({acao:'atualizar'});await carregar()}catch(e){toast(erro(e))}}
-await render();if(espera&&st.sub)toast(st.sub.status==='active'?'Assinatura ativa. Boa leitura!':'Estamos confirmando o pagamento. Confira em alguns minutos.');if(retorno.erro)toast('Este link expirou ou já foi usado. Peça um novo.');
+await render();if(espera&&st.user&&!st.sub)toast('O pagamento não foi aprovado e nada foi cobrado. Tente com outro cartão ou entrando na sua conta do Mercado Pago.');if(espera&&st.sub)toast(st.sub.status==='active'?'Assinatura ativa. Boa leitura!':'Estamos confirmando o pagamento. Confira em alguns minutos.');if(retorno.erro)toast('Este link expirou ou já foi usado. Peça um novo.');
