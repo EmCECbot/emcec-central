@@ -1,4 +1,4 @@
-import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=fa9304dd';
+import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=8a3fb74c';
 // Link de e-mail (confirmacao ou nova senha) volta com dados depois do #: guardar antes que a biblioteca limpe.
 const volta=new URLSearchParams(location.hash.slice(1));
 export const retorno={tipo:volta.get('type'),erro:volta.get('error_code')||volta.get('error')};
@@ -42,6 +42,7 @@ export async function favorito(a){const tem=st.favs.has(a.uid),t=sb.from('favori
 export async function preferencia(enabled){ok(await sb.from('newsletter_preferences').update({enabled}).eq('profile_id',st.user.id));st.pref={enabled}}
 export async function assinatura(corpo){const {data,error}=await sb.functions.invoke('assinatura',{body:corpo});
  if(error){let c='falha';try{c=(await error.context.json()).erro||c}catch{}const e=new Error('pag_'+c);throw e}return data}
+export const chavePublica=async()=>{const {data,error}=await sb.functions.invoke('mp-chave',{body:{}});return error?'':data?.chave||''};
 export async function pararEmails(token){const r=await fetch(SUPABASE_URL+'/functions/v1/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sair:token})});if(!r.ok)throw new Error(r.status===400?'link_sair':'Failed to fetch')}
 export const darAcesso=async(email,tipo)=>ok(await sb.rpc('admin_dar_acesso',{p_email:email,p_tipo:tipo}));
 export const retirarAcesso=async id=>ok(await sb.rpc('admin_retirar_acesso',{p_id:String(id)}));

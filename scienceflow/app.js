@@ -1,6 +1,6 @@
-import {ABERTO} from './config.js?v=fa9304dd';
-import {st,retorno,carregar,abrir,entrar,criar,esqueci,novaSenha,sair,favorito,preferencia,assinatura,pararEmails,importar,publicar,retirar,editor,dono,acesso,desiste,gratis,darAcesso,retirarAcesso} from './dados.js?v=fa9304dd';
-import {E,date,btn,mindmap,ribbons,views,tabs,mail} from './leitura.js?v=fa9304dd';
+import {ABERTO} from './config.js?v=8a3fb74c';
+import {st,chavePublica,retorno,carregar,abrir,entrar,criar,esqueci,novaSenha,sair,favorito,preferencia,assinatura,pararEmails,importar,publicar,retirar,editor,dono,acesso,desiste,gratis,darAcesso,retirarAcesso} from './dados.js?v=8a3fb74c';
+import {E,date,btn,mindmap,ribbons,views,tabs,mail} from './leitura.js?v=8a3fb74c';
 const root=document.querySelector('#app'),dialog=document.querySelector('#dialog');
 const TEMAS=['CEC','ECMO','Gasometria','Neonatal e pediátrica','Anticoagulação','Fisiologia'];
 const none=()=>({category:'',year:'',journal:'',studyType:'',impact:'',editionDate:''});
@@ -82,10 +82,11 @@ async function render(){const n=++vez,[p,id]=route();
  if(h==='')return;root.innerHTML=h;ribbons();mostrarMotivo();document.querySelector('.tab.active')?.scrollIntoView({block:'nearest',inline:'nearest'});if(p==='planos')document.querySelector('#planos')?.scrollIntoView()}
 const manter=async()=>{const y=scrollY;await render();scrollTo(0,y)};
 const espera=new URLSearchParams(location.search).get('pagamento')==='retorno';
-// Identificacao do aparelho pedida pelo Mercado Pago. Roda isolada; se nao responder, o pagamento segue sem ela.
+// Identificacao do aparelho pedida pelo Mercado Pago, em pagina separada do app. Se nao responder, o pagamento segue sem ela.
 let indo=false,aparelho='',pronto=Promise.resolve();
-function prepararAparelho(){if(aparelho||document.querySelector('#aparelho'))return;const f=document.createElement('iframe');f.id='aparelho';f.hidden=true;f.title='Segurança do pagamento';f.setAttribute('sandbox','allow-scripts');f.src='aparelho.html';
- pronto=new Promise(ok=>{const fim=()=>{removeEventListener('message',m);ok()},m=e=>{if(e.source===f.contentWindow&&typeof e.data?.sfAparelho==='string'&&e.data.sfAparelho.length<=1000){aparelho=e.data.sfAparelho;fim()}};addEventListener('message',m);setTimeout(fim,4000)});document.body.append(f)}
+function prepararAparelho(){if(aparelho||document.querySelector('#aparelho'))return;const f=document.createElement('iframe');f.id='aparelho';f.title='Segurança do pagamento';f.tabIndex=-1;f.setAttribute('aria-hidden','true');
+ pronto=new Promise(ok=>{const fim=()=>{removeEventListener('message',m);ok()},m=e=>{if(e.source===f.contentWindow&&e.origin===location.origin&&typeof e.data?.sfAparelho==='string'){aparelho=e.data.sfAparelho.slice(0,1000);fim()}};addEventListener('message',m);setTimeout(fim,5000);
+  chavePublica().then(k=>{if(!k)return fim();f.src='aparelho.html#'+k;document.body.append(f)}).catch(fim)})}
 const planoErrado=()=>{dialog.innerHTML=`<div class="greet"><h2>Você escolheu o plano de aluno</h2>${btn('Fechar','close','secondary small')}</div><p style="margin-bottom:12px">O plano de <b>R$ 9,90</b> é só para alunos com acesso ativo ao EM CEC Digital, e não encontramos esse acesso no e-mail <b>${E(st.user.email)}</b>.</p><p style="margin-bottom:16px">O plano certo para você é o de <b>R$ 19,90 por mês</b>. O conteúdo é o mesmo. Nada foi cobrado.</p><div class="actions">${btn('Assinar por R$ 19,90','pagar:geral','dark')}${btn('Já sou aluno','souAluno','secondary')}</div>`;if(!dialog.open)dialog.showModal()};
 const RECUSA={cc_rejected_insufficient_amount:'O cartão não tinha limite suficiente. Tente com outro cartão de crédito.',cc_rejected_call_for_authorize:'O banco pediu sua autorização. Ligue para o número no verso do cartão, autorize a compra e tente de novo.',cc_rejected_card_disabled:'O cartão ainda não está liberado para compras pela internet. Libere no aplicativo do banco ou use outro cartão.',cc_rejected_max_attempts:'Foram tentativas demais com esse cartão. Use outro cartão ou espere até amanhã.'};
 const recusa=m=>m.startsWith('cc_rejected_bad_filled')?'Algum dado do cartão foi digitado errado. Confira número, validade e código e tente de novo.':RECUSA[m]||(/high_risk|blacklist/.test(m)?'O Mercado Pago não aprovou por segurança. Isso não quer dizer que há problema no seu cartão. Costuma ajudar: pagar no celular que você já usa, entrando na sua conta do Mercado Pago e informando aqui o mesmo e-mail dela, ou usar outro cartão de crédito no seu nome. Evite repetir logo em seguida com o mesmo cartão.':'O banco ou o Mercado Pago não aprovou o pagamento. Tente com outro cartão de crédito.');
