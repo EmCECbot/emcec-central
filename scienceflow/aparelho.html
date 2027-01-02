@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Identificação do aparelho</title><meta name="robots" content="noindex,nofollow">
+<!-- Pagina isolada: roda o antifraude do Mercado Pago fora do app, sem acesso ao login. So devolve o identificador do aparelho. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.mercadopago.com https://*.mlstatic.com https://*.mercadolibre.com https://*.mercadolivre.com; connect-src https://*.mercadopago.com https://*.mlstatic.com https://*.mercadolibre.com https://*.mercadolivre.com; frame-src https://*.mercadopago.com https://*.mercadolibre.com https://*.mercadolivre.com; img-src data: https://*.mercadopago.com https://*.mlstatic.com https://*.mercadolibre.com https://*.mercadolivre.com; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<script src="https://www.mercadopago.com/v2/security.js" view="checkout" async></script></head>
+<body><p id="s">aguardando</p><script>
+var n=0,t=setInterval(function(){var d=window.MP_DEVICE_SESSION_ID;if(d||++n>80){clearInterval(t);document.getElementById('s').textContent=d?'ok '+String(d).length:'sem identificacao';if(d&&parent!==window)parent.postMessage({sfAparelho:String(d)},'*')}},100);
+</script></body></html>
