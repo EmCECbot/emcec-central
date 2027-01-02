@@ -1,4 +1,4 @@
-import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=c0070b0f';
+import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=8f0a4abb';
 // Link de e-mail (confirmacao ou nova senha) volta com dados depois do #: guardar antes que a biblioteca limpe.
 const volta=new URLSearchParams(location.hash.slice(1));
 export const retorno={tipo:volta.get('type'),erro:volta.get('error_code')||volta.get('error')};
@@ -35,7 +35,8 @@ export async function abrir(a){if(!a||a.cheio)return a;
  const d=ok(await sb.from('article_contents').select('content').eq('article_id',a.uid).maybeSingle());if(!d)return null;
  a.cheio={...d.content,...Object.fromEntries(Object.entries(a).filter(([k,v])=>k!=='cheio'&&v!==''&&v!=null))};return a}
 export const entrar=async(email,password)=>ok(await sb.auth.signInWithPassword({email,password}));
-export const criar=async(name,email,password)=>ok(await sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:base}}));
+// E-mail que ja tem conta confirmada: o Supabase responde sem identidades e nao envia link novo.
+export const criar=async(name,email,password)=>{const d=ok(await sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:base}}));return !(d.user&&Array.isArray(d.user.identities)&&!d.user.identities.length)};
 export const esqueci=async email=>ok(await sb.auth.resetPasswordForEmail(email,{redirectTo:base}));
 export const novaSenha=async password=>ok(await sb.auth.updateUser({password}));
 export const sair=async()=>{await sb.auth.signOut({scope:'local'});limpa()};

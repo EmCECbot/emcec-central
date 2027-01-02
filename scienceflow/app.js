@@ -1,6 +1,6 @@
-import {ABERTO} from './config.js?v=c0070b0f';
-import {st,inicioCartao,pix,chavePublica,retorno,carregar,abrir,entrar,criar,esqueci,novaSenha,sair,favorito,preferencia,assinatura,pararEmails,importar,publicar,retirar,editor,dono,acesso,desiste,gratis,darAcesso,retirarAcesso} from './dados.js?v=c0070b0f';
-import {E,date,btn,mindmap,ribbons,views,tabs,mail} from './leitura.js?v=c0070b0f';
+import {ABERTO} from './config.js?v=8f0a4abb';
+import {st,inicioCartao,pix,chavePublica,retorno,carregar,abrir,entrar,criar,esqueci,novaSenha,sair,favorito,preferencia,assinatura,pararEmails,importar,publicar,retirar,editor,dono,acesso,desiste,gratis,darAcesso,retirarAcesso} from './dados.js?v=8f0a4abb';
+import {E,date,btn,mindmap,ribbons,views,tabs,mail} from './leitura.js?v=8f0a4abb';
 const root=document.querySelector('#app'),dialog=document.querySelector('#dialog');
 const TEMAS=['CEC','ECMO','Gasometria','Neonatal e pediátrica','Anticoagulação','Fisiologia'];
 const none=()=>({category:'',year:'',journal:'',studyType:'',impact:'',editionDate:''});
@@ -37,6 +37,7 @@ const telaCriar=()=>auth('Criar conta',ABERTO?'Leva menos de um minuto.':'Nesta 
 const telaEsqueci=()=>auth('Nova senha','Enviaremos um link para o seu e-mail.',`<form id="esqueci">${campo('E-mail','email','email','email')}<button class="dark">Enviar link</button></form>`,btn('Voltar','go:entrar','secondary'));
 const telaSenha=()=>auth('Escolha uma nova senha','Use 8 caracteres ou mais.',`<form id="senha">${campo('Nova senha','senha','password','new-password','minlength="8"')}<button class="dark">Salvar senha</button></form>`,'');
 const telaConfirme=()=>auth('Confirme seu e-mail','Enviamos um link de confirmação. Abra o e-mail, toque no link e depois entre com a sua senha. Se não aparecer, olhe o spam.','',btn('Ir para entrar','go:entrar','dark'));
+const telaJaTem=()=>auth('Este e-mail já tem conta','Por isso não enviamos um novo link de confirmação. Entre com a senha que você criou antes. A senha que você acabou de digitar não foi salva.','',btn('Entrar','go:entrar','dark')+btn('Esqueci a senha','go:esqueci','secondary'));
 const telaSair=()=>auth('Parar de receber os e-mails?','Você deixa de receber a edição do dia por e-mail. Sua assinatura e o acesso ao app continuam iguais.',btn('Parar de receber','parar','dark'),btn('Voltar ao app','go:inicio','secondary'));
 const semAcesso=()=>shell('Assinatura',header('Sua conta está criada','Falta a assinatura',ABERTO?'Escolha um plano para liberar as edições.':'As assinaturas ainda não estão abertas. Nada será cobrado.')+'<div id="motivo"></div>'+planos(ABERTO));
 function home(){const a=published()[0];return shell('Início',`<div class="greet"><div><div class="eyebrow">Seu fluxo de conhecimento</div><h1>Olá, ${E((st.profile?.name||'').split(' ')[0]||'bem-vindo')}!</h1><p>${a?'Sua edição está pronta.':'A primeira edição sai em breve.'}</p></div><span class="date">${a?'Edição de '+date(a.date):''}</span></div>${ehPix()&&!st.cartao&&new Date(st.sub.paid_through)-Date.now()<2592e5?`<div class="pag-ok" style="margin-bottom:18px"><b>Seu acesso por Pix vai até ${dt(st.sub.paid_through)}.</b><div class="actions" style="margin-top:10px">${btn('Passar para o cartão','renovar:cartao','dark small')}${btn('Mais 1 mês por Pix','renovar:pix','secondary small')}</div></div>`:''}${a?.cheio?`<section class="hero"><div><span class="eyebrow">Artigo do dia · ${E(a.category)}</span><h2>${E(a.title)}</h2><p>${E(a.summary)}</p><div class="actions">${btn('Ler agora','artigo:'+a.id)}${favBtn(a)}</div></div><div class="side-fig"><div class="num">${E(a.cheio.finding.value)}</div><p>${E(a.cheio.finding.label)}</p></div></section><div class="sectionhead"><h2>Mapa mental do dia</h2></div>${mindmap(a.cheio)}`:'<div class="card empty">Nenhuma edição publicada ainda.</div>'}${published().length>1?`<div class="sectionhead"><h2>Edições recentes</h2>${btn('Ver biblioteca','go:biblioteca','secondary small')}</div><div class="cards">${published().slice(1,4).map(card).join('')}</div>`:''}`)}
@@ -68,7 +69,7 @@ function detail(a){if(!a?.cheio)return shell('Artigo','<div class="card empty">E
  return shell('Edição de '+date(a.date),`<div class="article-detail" style="max-width:1040px">${barra(a)}<div><span class="pill">${E(a.category)}</span> <span class="pill read">${E(c.access)}</span></div><h1>${E(a.title)}</h1><p class="orig">${E(a.originalTitle)}</p><div class="byline"><span>${E(a.journal)}, ${date(a.publicationDate)}</span><span>${E(a.studyType)}</span><span>Leitura de ${E(a.time)}</span></div><p class="lead">${E(a.summary)}</p><div class="actions" style="margin-top:16px">${favBtn(a)}${editor()?btn('Ver como chega no e-mail','mail:'+a.id,'secondary'):''}</div><div class="tabs">${tabs.map(([k,l])=>btn(l,'tab:'+k,'tab '+(tab===k?'active':''))).join('')}</div>${views[tab](c)}</div>`)}
 async function render(){const n=++vez,[p,id]=route();
  if(p==='critica'){tab='critica';history.replaceState(null,'','#artigo-'+id);return render()}
- const livres={sair:telaSair,entrar:telaEntrar,criar:telaCriar,esqueci:telaEsqueci,confirme:telaConfirme},priv={home,biblioteca:()=>library(false),salvos:()=>library(true),artigo:()=>detail(achar(id))};
+ const livres={sair:telaSair,entrar:telaEntrar,criar:telaCriar,esqueci:telaEsqueci,confirme:telaConfirme,jatem:telaJaTem},priv={home,biblioteca:()=>library(false),salvos:()=>library(true),artigo:()=>detail(achar(id))};
  let h;
  if(livres[p])h=st.user&&p!=='confirme'&&p!=='sair'?(go('home'),''):livres[p]();
  else if(p==='senha'||p==='perfil'||p==='editorial'||p==='assinantes'||p==='assinar'||priv[p]){
@@ -125,7 +126,7 @@ const acts={
 document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const s=b.dataset.act,i=s.indexOf(':');b.disabled=true;try{await acts[i<0?s:s.slice(0,i)]?.(i<0?undefined:s.slice(i+1))}catch(e){toast(erro(e))}finally{b.disabled=false}});
 document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,d=Object.fromEntries(new FormData(f)),b=f.querySelector('button');b.disabled=true;
  try{if(f.id==='entrar'){await entrar(d.email.trim(),d.senha);await carregar();const x=destino;destino='';go(x?x.slice(1):'home')}
-  else if(f.id==='criar'){await criar(d.nome.trim(),d.email.trim(),d.senha);go('confirme')}
+  else if(f.id==='criar'){go(await criar(d.nome.trim(),d.email.trim(),d.senha)?'confirme':'jatem')}
   else if(f.id==='esqueci'){await esqueci(d.email.trim());toast('Se houver uma conta com esse e-mail, o link chega em instantes.')}
   else if(f.id==='senha'){await novaSenha(d.senha);toast('Senha salva.');go('home')}
   else if(f.id==='pagar'){const x=await assinatura({acao:'assinar',plano:f.dataset.plano,email_mp:d.mp.trim(),aparelho:(await pronto,aparelho)});if(!/^https:\/\/([a-z]+\.)*mercadopago\.com(\.br)?\//.test(x.url))throw new Error('pag_falha');indo=true;location.href=x.url;return}
