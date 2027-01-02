@@ -1,4 +1,4 @@
-import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=7a3d5a0d';
+import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=a6bbbc60';
 // Link de e-mail (confirmacao ou nova senha) volta com dados depois do #: guardar antes que a biblioteca limpe.
 const volta=new URLSearchParams(location.hash.slice(1));
 export const retorno={tipo:volta.get('type'),erro:volta.get('error_code')||volta.get('error')};
