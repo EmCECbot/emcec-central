@@ -1,27 +1,32 @@
-import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=a6bbbc60';
+import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=3b04d89b';
 // Link de e-mail (confirmacao ou nova senha) volta com dados depois do #: guardar antes que a biblioteca limpe.
 const volta=new URLSearchParams(location.hash.slice(1));
 export const retorno={tipo:volta.get('type'),erro:volta.get('error_code')||volta.get('error')};
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
 const base=location.origin+location.pathname;
-export const st={user:null,profile:null,sub:null,pref:null,articles:[],favs:new Set()};
+export const st={user:null,profile:null,sub:null,pend:false,devolveu:false,pref:null,articles:[],favs:new Set()};
 const ok=({data,error})=>{if(error)throw error;return data};
 const COL='id,slug,title_pt,title_original,summary,authors,journal,doi,pmid,publication_online,volume,study_type,population,category,license,jif_value,jif_year,reading_time,status,edition_date,version';
 const linha=r=>({uid:r.id,id:r.slug,title:r.title_pt,originalTitle:r.title_original,summary:r.summary,authors:r.authors,journal:r.journal,doi:r.doi,pmid:r.pmid,publicationDate:r.publication_online||'',volume:r.volume,studyType:r.study_type,population:r.population,category:r.category,license:r.license,impact:r.jif_value==null?'':String(r.jif_value),impactYear:r.jif_year||'',time:r.reading_time,status:r.status,date:r.edition_date||'',version:r.version});
 export const editor=()=>['editor','admin'].includes(st.profile?.role);
-export const acesso=()=>editor()||(['active','past_due','cancelled'].includes(st.sub?.status)&&new Date(st.sub.paid_through)>new Date());
+export const dono=()=>st.profile?.role==='admin';
+const vale=s=>['active','past_due','cancelled'].includes(s?.status)&&new Date(s.paid_through)>new Date();
+export const acesso=()=>editor()||vale(st.sub);
+// Mesma conta do servidor, em dias de Brasilia. Quem decide de verdade e o servidor.
+const dia=d=>Math.floor((+new Date(d)-108e5)/864e5);
+export const desiste=()=>st.sub?.plan!=='cortesia'&&vale(st.sub)&&!!st.sub.started_at&&!st.devolveu&&dia(Date.now())-dia(st.sub.started_at)<=7;
 const limpa=()=>Object.assign(st,{user:null,profile:null,sub:null,pref:null,articles:[],favs:new Set()});
 export async function carregar(){
  const {data:{session}}=await sb.auth.getSession();if(!session){limpa();return}
  const id=session.user.id;st.user=session.user;
  const [p,s,n,a,f]=await Promise.all([
   sb.from('profiles').select('id,name,role').eq('id',id).maybeSingle(),
-  sb.from('subscriptions').select('plan,amount_cents,status,paid_through').eq('profile_id',id).neq('status','expired').order('created_at',{ascending:false}).limit(1).maybeSingle(),
+  sb.from('subscriptions').select('plan,amount_cents,status,started_at,paid_through,refund_requested_at').eq('profile_id',id).neq('status','expired').order('created_at',{ascending:false}).limit(20),
   sb.from('newsletter_preferences').select('enabled').eq('profile_id',id).maybeSingle(),
   sb.from('articles').select(COL).order('edition_date',{ascending:false,nullsFirst:false}).limit(500),
   sb.from('favorites').select('article_id')]).then(x=>x.map(ok));
  const antes=new Map(st.articles.map(x=>[x.id+x.version,x.cheio]));
- Object.assign(st,{profile:p,sub:s,pref:n,favs:new Set(f.map(x=>x.article_id)),articles:a.map(linha).map(x=>({...x,cheio:antes.get(x.id+x.version)}))});
+ Object.assign(st,{profile:p,sub:s.find(x=>vale(x)&&x.plan!=='cortesia')||s.find(vale)||s.find(x=>x.plan!=='cortesia')||null,pend:s.some(x=>x.status==='pending'),devolveu:s.some(x=>x.status==='refunded'),pref:n,favs:new Set(f.map(x=>x.article_id)),articles:a.map(linha).map(x=>({...x,cheio:antes.get(x.id+x.version)}))});
 }
 export async function abrir(a){if(!a||a.cheio)return a;
  const d=ok(await sb.from('article_contents').select('content').eq('article_id',a.uid).maybeSingle());if(!d)return null;
