@@ -1,4 +1,4 @@
-import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=3b04d89b';
+import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=53a43505';
 // Link de e-mail (confirmacao ou nova senha) volta com dados depois do #: guardar antes que a biblioteca limpe.
 const volta=new URLSearchParams(location.hash.slice(1));
 export const retorno={tipo:volta.get('type'),erro:volta.get('error_code')||volta.get('error')};
@@ -14,7 +14,8 @@ const vale=s=>['active','past_due','cancelled'].includes(s?.status)&&new Date(s.
 export const acesso=()=>editor()||vale(st.sub);
 // Mesma conta do servidor, em dias de Brasilia. Quem decide de verdade e o servidor.
 const dia=d=>Math.floor((+new Date(d)-108e5)/864e5);
-export const desiste=()=>st.sub?.plan!=='cortesia'&&vale(st.sub)&&!!st.sub.started_at&&!st.devolveu&&dia(Date.now())-dia(st.sub.started_at)<=7;
+export const gratis=p=>['cortesia','vitalicio'].includes(p);
+export const desiste=()=>!gratis(st.sub?.plan)&&vale(st.sub)&&!!st.sub.started_at&&!st.devolveu&&dia(Date.now())-dia(st.sub.started_at)<=7;
 const limpa=()=>Object.assign(st,{user:null,profile:null,sub:null,pref:null,articles:[],favs:new Set()});
 export async function carregar(){
  const {data:{session}}=await sb.auth.getSession();if(!session){limpa();return}
@@ -26,7 +27,7 @@ export async function carregar(){
   sb.from('articles').select(COL).order('edition_date',{ascending:false,nullsFirst:false}).limit(500),
   sb.from('favorites').select('article_id')]).then(x=>x.map(ok));
  const antes=new Map(st.articles.map(x=>[x.id+x.version,x.cheio]));
- Object.assign(st,{profile:p,sub:s.find(x=>vale(x)&&x.plan!=='cortesia')||s.find(vale)||s.find(x=>x.plan!=='cortesia')||null,pend:s.some(x=>x.status==='pending'),devolveu:s.some(x=>x.status==='refunded'),pref:n,favs:new Set(f.map(x=>x.article_id)),articles:a.map(linha).map(x=>({...x,cheio:antes.get(x.id+x.version)}))});
+ Object.assign(st,{profile:p,sub:s.find(x=>vale(x)&&x.plan==='vitalicio')||s.find(x=>vale(x)&&!gratis(x.plan))||s.find(vale)||s.find(x=>!gratis(x.plan))||null,pend:s.some(x=>x.status==='pending'),devolveu:s.some(x=>x.status==='refunded'),pref:n,favs:new Set(f.map(x=>x.article_id)),articles:a.map(linha).map(x=>({...x,cheio:antes.get(x.id+x.version)}))});
 }
 export async function abrir(a){if(!a||a.cheio)return a;
  const d=ok(await sb.from('article_contents').select('content').eq('article_id',a.uid).maybeSingle());if(!d)return null;
@@ -42,6 +43,8 @@ export async function preferencia(enabled){ok(await sb.from('newsletter_preferen
 export async function assinatura(corpo){const {data,error}=await sb.functions.invoke('assinatura',{body:corpo});
  if(error){let c='falha';try{c=(await error.context.json()).erro||c}catch{}const e=new Error('pag_'+c);throw e}return data}
 export async function pararEmails(token){const r=await fetch(SUPABASE_URL+'/functions/v1/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sair:token})});if(!r.ok)throw new Error(r.status===400?'link_sair':'Failed to fetch')}
+export const darAcesso=async(email,tipo)=>ok(await sb.rpc('admin_dar_acesso',{p_email:email,p_tipo:tipo}));
+export const retirarAcesso=async id=>ok(await sb.rpc('admin_retirar_acesso',{p_id:String(id)}));
 // Editor -------------------------------------------------------------
 export async function importar(j){
  if(!j||!j.id||!j.title||!Array.isArray(j.resumo)||!Array.isArray(j.critica)||!Array.isArray(j.pratica)||!j.map)throw new Error('O arquivo não tem as quatro partes da edição.');
