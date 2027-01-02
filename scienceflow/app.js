@@ -1,6 +1,6 @@
-import {ABERTO} from './config.js?v=f17c66e8';
-import {st,inicioCartao,pix,chavePublica,retorno,carregar,abrir,entrar,criar,esqueci,novaSenha,sair,favorito,preferencia,assinatura,pararEmails,importar,publicar,retirar,editor,dono,acesso,desiste,gratis,darAcesso,retirarAcesso} from './dados.js?v=f17c66e8';
-import {E,date,btn,mindmap,ribbons,views,tabs,mail} from './leitura.js?v=f17c66e8';
+import {ABERTO} from './config.js?v=4ba0ddc4';
+import {st,inicioCartao,pix,chavePublica,retorno,carregar,abrir,entrar,criar,esqueci,novaSenha,sair,favorito,preferencia,assinatura,pararEmails,importar,publicar,retirar,editor,dono,acesso,desiste,gratis,darAcesso,retirarAcesso} from './dados.js?v=4ba0ddc4';
+import {E,date,btn,mindmap,ribbons,views,tabs,mail} from './leitura.js?v=4ba0ddc4';
 const root=document.querySelector('#app'),dialog=document.querySelector('#dialog');
 const TEMAS=['CEC','ECMO','Gasometria','Neonatal e pediátrica','Anticoagulação','Fisiologia'];
 const none=()=>({category:'',year:'',journal:'',studyType:'',impact:'',editionDate:''});
@@ -73,7 +73,7 @@ async function render(){const n=++vez,[p,id]=route();
  let h;
  if(livres[p])h=st.user&&p!=='confirme'&&p!=='sair'?(go('home'),''):livres[p]();
  else if(p==='senha'||p==='perfil'||p==='editorial'||p==='assinantes'||p==='assinar'||priv[p]){
-  if(!st.user){if(['artigo','assinar'].includes(p))destino=location.hash;go('entrar');return}
+  if(!st.user){if(['artigo','assinar','perfil'].includes(p))destino=location.hash;go('entrar');return}
   if(p==='assinar'){history.replaceState(null,'','#perfil');await render();if(st.sub?.plan==='vitalicio')return;try{await acts.renovar(id==='pix'?'pix':'cartao')}catch(e){toast(erro(e))}return}
   if(p==='senha')h=telaSenha();else if(p==='perfil')h=perfil();
   else if(p==='editorial')h=editor()?editorial():semAcesso();
