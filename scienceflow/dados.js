@@ -1,10 +1,10 @@
-import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=1eb5c939';
+import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=c0070b0f';
 // Link de e-mail (confirmacao ou nova senha) volta com dados depois do #: guardar antes que a biblioteca limpe.
 const volta=new URLSearchParams(location.hash.slice(1));
 export const retorno={tipo:volta.get('type'),erro:volta.get('error_code')||volta.get('error')};
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true}});
 const base=location.origin+location.pathname;
-export const st={user:null,profile:null,sub:null,pend:false,devolveu:false,pref:null,articles:[],favs:new Set()};
+export const st={user:null,profile:null,sub:null,cartao:null,pend:false,devolveu:false,pref:null,articles:[],favs:new Set()};
 const ok=({data,error})=>{if(error)throw error;return data};
 const COL='id,slug,title_pt,title_original,summary,authors,journal,doi,pmid,publication_online,volume,study_type,population,category,license,jif_value,jif_year,reading_time,status,edition_date,version';
 const linha=r=>({uid:r.id,id:r.slug,title:r.title_pt,originalTitle:r.title_original,summary:r.summary,authors:r.authors,journal:r.journal,doi:r.doi,pmid:r.pmid,publicationDate:r.publication_online||'',volume:r.volume,studyType:r.study_type,population:r.population,category:r.category,license:r.license,impact:r.jif_value==null?'':String(r.jif_value),impactYear:r.jif_year||'',time:r.reading_time,status:r.status,date:r.edition_date||'',version:r.version});
@@ -12,6 +12,8 @@ export const editor=()=>['editor','admin'].includes(st.profile?.role);
 export const dono=()=>st.profile?.role==='admin';
 const vale=s=>['active','past_due','cancelled'].includes(s?.status)&&new Date(s.paid_through)>new Date();
 export const acesso=()=>editor()||vale(st.sub);
+// Com acesso sobrando, o cartao so e cobrado 1 dia antes do fim. O servidor decide; aqui e so para explicar.
+export const inicioCartao=()=>st.sub?.status==='cancelled'&&st.sub.plan!=='vitalicio'&&new Date(st.sub.paid_through)-Date.now()>1728e5?new Date(new Date(st.sub.paid_through)-864e5):null;
 // Mesma conta do servidor, em dias de Brasilia. Quem decide de verdade e o servidor.
 const dia=d=>Math.floor((+new Date(d)-108e5)/864e5);
 export const gratis=p=>['cortesia','vitalicio'].includes(p);
@@ -22,12 +24,12 @@ export async function carregar(){
  const id=session.user.id;st.user=session.user;
  const [p,s,n,a,f]=await Promise.all([
   sb.from('profiles').select('id,name,role').eq('id',id).maybeSingle(),
-  sb.from('subscriptions').select('plan,kind,amount_cents,status,started_at,paid_through,refund_requested_at').eq('profile_id',id).neq('status','expired').order('created_at',{ascending:false}).limit(20),
+  sb.from('subscriptions').select('plan,kind,amount_cents,status,started_at,paid_through,card_ready,first_charge_at').eq('profile_id',id).neq('status','expired').order('created_at',{ascending:false}).limit(20),
   sb.from('newsletter_preferences').select('enabled').eq('profile_id',id).maybeSingle(),
   sb.from('articles').select(COL).order('edition_date',{ascending:false,nullsFirst:false}).limit(500),
   sb.from('favorites').select('article_id')]).then(x=>x.map(ok));
  const antes=new Map(st.articles.map(x=>[x.id+x.version,x.cheio]));
- Object.assign(st,{profile:p,sub:s.find(x=>vale(x)&&x.plan==='vitalicio')||s.find(x=>['active','past_due'].includes(x.status)&&vale(x))||s.filter(x=>vale(x)&&!gratis(x.plan)).sort((a,b)=>new Date(b.paid_through)-new Date(a.paid_through))[0]||s.find(vale)||s.find(x=>!gratis(x.plan))||null,pend:s.some(x=>x.status==='pending'&&x.kind!=='pix'),pendPix:s.find(x=>x.status==='pending'&&x.kind==='pix')?.plan||'',devolveu:s.some(x=>x.status==='refunded'),pref:n,favs:new Set(f.map(x=>x.article_id)),articles:a.map(linha).map(x=>({...x,cheio:antes.get(x.id+x.version)}))});
+ Object.assign(st,{profile:p,sub:s.find(x=>vale(x)&&x.plan==='vitalicio')||s.find(x=>['active','past_due'].includes(x.status)&&vale(x))||s.filter(x=>vale(x)&&!gratis(x.plan)).sort((a,b)=>new Date(b.paid_through)-new Date(a.paid_through))[0]||s.find(vale)||s.find(x=>!gratis(x.plan))||null,cartao:s.find(x=>x.status==='pending'&&x.card_ready)||null,pend:s.some(x=>x.status==='pending'&&x.kind!=='pix'&&!x.card_ready),pendPix:s.find(x=>x.status==='pending'&&x.kind==='pix')?.plan||'',devolveu:s.some(x=>x.status==='refunded'),pref:n,favs:new Set(f.map(x=>x.article_id)),articles:a.map(linha).map(x=>({...x,cheio:antes.get(x.id+x.version)}))});
 }
 export async function abrir(a){if(!a||a.cheio)return a;
  const d=ok(await sb.from('article_contents').select('content').eq('article_id',a.uid).maybeSingle());if(!d)return null;
