@@ -78,3 +78,5 @@ ul{margin:0;padding:0;list-style:none}
 .pag-erro{background:#fdf0ea;border:1px solid #e9b9a4;border-radius:10px;padding:12px 14px;color:#7a3217!important;margin:0 0 10px}
 div.pag-erro{line-height:1.55;margin:0 0 18px}
 #aparelho{position:fixed;left:-9px;width:1px;height:1px;border:0}
+.formas{display:grid;gap:12px}.formas button{display:grid;gap:5px;text-align:left;background:#fff;border:1.5px solid #bfdccf;border-radius:14px;padding:16px 18px;color:#2b4741;font-weight:400;line-height:1.45;white-space:normal}.formas button:hover{border-color:#217a66;background:#f3faf6}.formas b{color:#103c39;font-size:1.08rem}
+.pix-qr{display:block;width:210px;max-width:70%;margin:6px auto 14px;image-rendering:pixelated}.pix-passos{margin:0 0 12px;padding-left:22px;line-height:1.55}#pix textarea{width:100%;font-size:13px;line-height:1.4;word-break:break-all;resize:none}

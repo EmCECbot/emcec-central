@@ -1,4 +1,4 @@
-import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=8a3fb74c';
+import {SUPABASE_URL,SUPABASE_KEY} from './config.js?v=1eb5c939';
 // Link de e-mail (confirmacao ou nova senha) volta com dados depois do #: guardar antes que a biblioteca limpe.
 const volta=new URLSearchParams(location.hash.slice(1));
 export const retorno={tipo:volta.get('type'),erro:volta.get('error_code')||volta.get('error')};
@@ -22,12 +22,12 @@ export async function carregar(){
  const id=session.user.id;st.user=session.user;
  const [p,s,n,a,f]=await Promise.all([
   sb.from('profiles').select('id,name,role').eq('id',id).maybeSingle(),
-  sb.from('subscriptions').select('plan,amount_cents,status,started_at,paid_through,refund_requested_at').eq('profile_id',id).neq('status','expired').order('created_at',{ascending:false}).limit(20),
+  sb.from('subscriptions').select('plan,kind,amount_cents,status,started_at,paid_through,refund_requested_at').eq('profile_id',id).neq('status','expired').order('created_at',{ascending:false}).limit(20),
   sb.from('newsletter_preferences').select('enabled').eq('profile_id',id).maybeSingle(),
   sb.from('articles').select(COL).order('edition_date',{ascending:false,nullsFirst:false}).limit(500),
   sb.from('favorites').select('article_id')]).then(x=>x.map(ok));
  const antes=new Map(st.articles.map(x=>[x.id+x.version,x.cheio]));
- Object.assign(st,{profile:p,sub:s.find(x=>vale(x)&&x.plan==='vitalicio')||s.find(x=>vale(x)&&!gratis(x.plan))||s.find(vale)||s.find(x=>!gratis(x.plan))||null,pend:s.some(x=>x.status==='pending'),devolveu:s.some(x=>x.status==='refunded'),pref:n,favs:new Set(f.map(x=>x.article_id)),articles:a.map(linha).map(x=>({...x,cheio:antes.get(x.id+x.version)}))});
+ Object.assign(st,{profile:p,sub:s.find(x=>vale(x)&&x.plan==='vitalicio')||s.find(x=>['active','past_due'].includes(x.status)&&vale(x))||s.filter(x=>vale(x)&&!gratis(x.plan)).sort((a,b)=>new Date(b.paid_through)-new Date(a.paid_through))[0]||s.find(vale)||s.find(x=>!gratis(x.plan))||null,pend:s.some(x=>x.status==='pending'&&x.kind!=='pix'),pendPix:s.find(x=>x.status==='pending'&&x.kind==='pix')?.plan||'',devolveu:s.some(x=>x.status==='refunded'),pref:n,favs:new Set(f.map(x=>x.article_id)),articles:a.map(linha).map(x=>({...x,cheio:antes.get(x.id+x.version)}))});
 }
 export async function abrir(a){if(!a||a.cheio)return a;
  const d=ok(await sb.from('article_contents').select('content').eq('article_id',a.uid).maybeSingle());if(!d)return null;
@@ -40,7 +40,8 @@ export const sair=async()=>{await sb.auth.signOut({scope:'local'});limpa()};
 export async function favorito(a){const tem=st.favs.has(a.uid),t=sb.from('favorites');
  ok(tem?await t.delete().eq('article_id',a.uid):await t.insert({article_id:a.uid}));tem?st.favs.delete(a.uid):st.favs.add(a.uid);return !tem}
 export async function preferencia(enabled){ok(await sb.from('newsletter_preferences').update({enabled}).eq('profile_id',st.user.id));st.pref={enabled}}
-export async function assinatura(corpo){const {data,error}=await sb.functions.invoke('assinatura',{body:corpo});
+export const pix=corpo=>assinatura(corpo,'mp-pix');
+export async function assinatura(corpo,f='assinatura'){const {data,error}=await sb.functions.invoke(f,{body:corpo});
  if(error){let c='falha';try{c=(await error.context.json()).erro||c}catch{}const e=new Error('pag_'+c);throw e}return data}
 export const chavePublica=async()=>{const {data,error}=await sb.functions.invoke('mp-chave',{body:{}});return error?'':data?.chave||''};
 export async function pararEmails(token){const r=await fetch(SUPABASE_URL+'/functions/v1/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sair:token})});if(!r.ok)throw new Error(r.status===400?'link_sair':'Failed to fetch')}
